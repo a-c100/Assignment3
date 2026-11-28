@@ -201,10 +201,10 @@ class InvertedIndex():
 
         # creating index
         for page_name, stemmed_token_map in extract_and_read_json(root_path):
-            # [use the simhash to detect near-duplicate documents and skip indexing them]
-            # if the object returns True, then skip indexing the document, else index it
+            # using the simhash to detect near-duplicate documents and skip indexing them
             if not self._simHash.compare_simhash(stemmed_token_map):
-                self.index_document(page_name, stemmed_token_map)
+                continue
+            self.index_document(page_name, stemmed_token_map)
 
             if self.get_num_docs() % DOCS_PER_PARTIAL == 0:
                 self._write_partial(PARTIAL_DIR)
