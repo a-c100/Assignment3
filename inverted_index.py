@@ -2,6 +2,7 @@ import json
 from typing import NamedTuple
 from utils.extract_json import extract_and_read_json
 from utils.constants import UNKNOWN_FILE_NAME, DOCS_PER_PARTIAL, PARTIAL_DIR
+from utils.simhash import SimHash
 from math import log, log10
 import os
 import glob
@@ -25,6 +26,7 @@ class InvertedIndex():
         self._docLengths = dict() # maps doc id to token count
         self._partialIndexCount = 0 # number of partial indexes
         self._partialDir = None
+        self._simHash = SimHash() # simhash object for near-duplicate detection
 
     def assign_docID(self, doc: str) -> int:
         """
@@ -199,7 +201,11 @@ class InvertedIndex():
 
         # creating index
         for page_name, stemmed_token_map in extract_and_read_json(root_path):
-            self.index_document(page_name, stemmed_token_map)
+            # [use the simhash to detect near-duplicate documents and skip indexing them]
+            # if the object returns True, then skip indexing the document, else index it
+            if not self._simHash.compare_simhash(stemmed_token_map):
+                self.index_document(page_name, stemmed_token_map)
+
             if self.get_num_docs() % DOCS_PER_PARTIAL == 0:
                 self._write_partial(PARTIAL_DIR)
 
