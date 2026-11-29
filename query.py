@@ -28,7 +28,7 @@ def get_number_from_user_input() -> int:
         return 5
 
 
-def query_user_input(num_results = 5) -> None:
+def query_user_input(num_results : int = 5) -> None:
     """
     Runs query handling and displays search results using standard input/output text stream
 
@@ -51,13 +51,13 @@ def query_user_input(num_results = 5) -> None:
         elif query[0] == '#':
             num_results = get_number_from_user_input()
         else:
-            if not _indexer.get_inverted_index():
-                print('No inverted index is loaded; cannot search.')
-                continue
-
             # set up timer
             start_time = perf_counter()
             search_terms = process_query(query)
+
+
+            _indexer.load_inverted_index_terms(search_terms)
+
 
             # get query results
             results = _indexer.get_query_results(search_terms)
@@ -74,6 +74,26 @@ def query_user_input(num_results = 5) -> None:
 
             for result in results[:num_results]:
                 print(_indexer._docIDtoURL[result[0]], result[1])
+    
+    if _indexer.f is not None:
+        _indexer.f.close()
+
+
+def load_and_run_query(json_load_dir: str) -> bool:
+    """
+    Helper that calls query handling and index creation helper functions
+
+    Args:
+        json_load_dir (str): path to the directory where the inverted index files can be found
+
+    Returns:
+        bool: Success of loading the json files and initializing the the indexer
+    """
+    success = _indexer.load_index_attributes_from_directory(json_load_dir)
+    if success:
+        query_user_input()
+        return True
+    return False
 
 
 def run_query_from_input(json_load_dir : str) -> None:
@@ -81,24 +101,24 @@ def run_query_from_input(json_load_dir : str) -> None:
     Runs query handling and index creation using standard input/output text stream
 
     Args:
-        None
+        json_load_dir (str): path to the directory where the inverted index files can be found
 
     Returns:
         None
     """
     print("Loading index from directory...")
-    success = _indexer.load_index_from_directory(json_load_dir)
-    if success:
-        query_user_input()
-    else: 
+    success = load_and_run_query(json_load_dir)
+    if not success: 
         print(f'No directory {json_load_dir} was found or load was unsuccessful')
-        print('y/n to index CORPUS_ROOT_PATH')
+        print('y(es)/n(o) to index CORPUS_ROOT_PATH or Enter corpus path:')
 
-        if input().lower() == 'y':
+        inp = input().lower()
+        if inp not in {'n', 'no'}:
+            index_path = CORPUS_ROOT_PATH if inp.lower() in {'y', 'yes'} else inp.lower()
             print('Indexing in progress...')
-            _indexer.index_directory(CORPUS_ROOT_PATH, JSON_DIRECTORY_NAME)
-            print('\nIndexing complete!')
-            query_user_input()
+            _indexer.index_directory(index_path, JSON_DIRECTORY_NAME)
+            print('Indexing complete!')
+            load_and_run_query(json_load_dir)
     
 
 if __name__ == '__main__':
