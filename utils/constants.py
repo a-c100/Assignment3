@@ -15,13 +15,13 @@ ALPHA : float = 1.0
 BETA : float = 0.7
 
 # field weights to multiply
-FIELD_WEIGHTS = {
-    "title": 3.0,
-    "h1": 2.5,
-    "h2": 2.0,
-    "h3": 1.5,
-    "strong": 1.5,
-    "b": 1.5,
-    "em": 1.0,
-    "a": 0.5
+FIELD_BOOSTS = {
+    "title": 2.0,
+    "h1": 1.5,
+    "h2": 1.0,
+    "h3": 0.5,
+    "b": 0.5,
+    "strong": 0.5,
+    "i": 0.25,
+    "em": 0.25
 }

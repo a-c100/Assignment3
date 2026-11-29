@@ -1,7 +1,7 @@
 import json
 from typing import NamedTuple
 from utils.extract_json import extract_and_read_json
-from utils.constants import UNKNOWN_FILE_NAME, DOCS_PER_PARTIAL, PARTIAL_DIR, ALPHA, BETA, FIELD_WEIGHTS
+from utils.constants import UNKNOWN_FILE_NAME, DOCS_PER_PARTIAL, PARTIAL_DIR, ALPHA, BETA, FIELD_BOOSTS
 from utils.simhash import SimHash
 from utils.tokenizer import TokenInfo
 from math import log, log10, sqrt
@@ -343,9 +343,15 @@ class InvertedIndex():
         return True
 
 
-    def compute_field_scores(self, field: dict[str, int]):
-        # field boost: 1 + P(t, D)
-        return sum(field[tag] * FIELD_WEIGHTS.get(tag, 0.0) for tag in field)
+    def compute_field_scores(self, field: dict[str, int], count: int) -> float:
+        # values = field 
+        field_score = 0.0
+
+        for tag, tag_count in field.items():
+            weight = FIELD_BOOSTS.get(tag, 0.0)
+            field_score += tag_count * weight
+
+        return field_score / count if count > 0 else 0.0
     
 
     def load_inverted_index_terms(self, query_terms : list[str]) -> bool:
@@ -434,10 +440,12 @@ class InvertedIndex():
             for doc_freqs, idf, fields in term_data:
                 tf = 1 + log10(doc_freqs[doc_id])
                 tf_idf = tf * idf
+
                 # original tf-idf sum
                 s += tf_idf
-                # weighted tf-idf sum
-                ws += tf_idf * (1 + self.compute_field_scores(fields[doc_id])) # sum( tfidf(t, D) * (1 + P(t, D))
+
+                # weighted tf-idf sum -> self.compute_field_scores(fields[doc_id], doc_freqs[doc_id]) == P(t,D)
+                ws += tf_idf * (1 + self.compute_field_scores(fields[doc_id], doc_freqs[doc_id]))
 
             weighted[doc_id] = ws
             cos[doc_id] = s / (self._docNorms[doc_id] * q_norm) # cos similarity -> tf-idf sum / doc_norm * q_norm

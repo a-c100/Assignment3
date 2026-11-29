@@ -2,6 +2,7 @@ from pathlib import Path
 import string
 
 from utils.stemming import Stemmer 
+from utils.constants import FIELD_BOOSTS
 
 class TokenInfo():
     """
@@ -45,7 +46,6 @@ def tokenize(text) -> list[str]:
 
 def computeTokenInfo(soup, stemmer: Stemmer, tokens: list[str]) -> dict[str, TokenInfo]:
     token_map = {}
-    important_fields = ['title', 'h1', 'h2', 'h3', 'b', 'strong', 'i', 'em', 'mark', 'ins', 'li', 'ol', 'ul', 'a']
 
     # enumerate tokens to get the positions of each token -> for this part i am only adding the positions of the stemmed tokens
     for pos, token in enumerate(tokens):
@@ -56,7 +56,7 @@ def computeTokenInfo(soup, stemmer: Stemmer, tokens: list[str]) -> dict[str, Tok
         token_map[stemmed_token].positions.append(pos) 
 
     # only going through important fields where we'll add the token to the field map and set the count of the token in that field
-    for field in important_fields:
+    for field in FIELD_BOOSTS:
         for field_text in soup.find_all(field): # find all tags of the field type
             field_tokens = [stemmer.stem(token) for token in tokenize(field_text.get_text())] # convert raw tag text into stemmed tokens 
 
@@ -77,26 +77,3 @@ def print_map(map : dict[str, int]) -> None :
     for token, freq in map.items():
         print(token + "\t" + str(freq))
 
-# def computeWordFrequencies(tokens : list[str]) -> dict[str, int] :
-
-#     """
-#     This function, computeWordFrequencies(), runs in O(n + m log m), where
-#     n is the length of tokens and k is the number of unique tokens, and k <= n.
-#     The for loop runs once for each token and sorting the dictionary 
-#     takes O(k log k time). 
-
-#     The function would be in its worst case if all tokens are unique, in 
-#     which case k = n and the runtime would be O(n + nlogn).
-
-#     """
-#     # resulting freq map
-#     result = {}
-
-#     # add tokens to frequency map
-#     for token in tokens:
-#         result[token] = result.get(token, 0) + 1
-
-#     # sort dictionary by value desc and alphabetically
-#     result = dict(sorted(result.items(), key=lambda item: (-item[1], item[0])))
-
-#     return result
