@@ -128,9 +128,10 @@ class InvertedIndex():
             None
         """
         # docid to name mapping 
-        docID = self.assign_docID(doc)
-        doc_length = sum(tokens_map.values())
+        docID = self.assign_docID(doc) 
+        doc_length = sum(tokens_map.values()) 
         self._docLengths[docID] = doc_length
+
         for token in tokens_map:
             self.add_word_to_index(token, tokens_map[token], docID)
 
@@ -202,8 +203,10 @@ class InvertedIndex():
         # creating index
         for page_name, stemmed_token_map in extract_and_read_json(root_path):
             # using the simhash to detect near-duplicate documents and skip indexing them
-            if not self._simHash.compare_simhash(stemmed_token_map):
-                continue
+            
+            # if not self._simHash.compare_simhash(stemmed_token_map):
+            #     continue
+
             self.index_document(page_name, stemmed_token_map)
 
             if self.get_num_docs() % DOCS_PER_PARTIAL == 0:

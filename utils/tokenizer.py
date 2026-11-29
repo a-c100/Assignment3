@@ -1,6 +1,8 @@
 from pathlib import Path
 import string
 
+from utils.stemming import Stemmer
+
 """
 tokenize(text: str) -> list[str]
 Converts text to lowercase ASCII alphanumeric tokens.
@@ -44,6 +46,14 @@ def computeWordFrequencies(tokens : list[str]) -> dict[str, int] :
     result = dict(sorted(result.items(), key=lambda item: (-item[1], item[0])))
 
     return result
+
+def computeFieldWeights(soup, stemmer: Stemmer) -> dict[str, int]:
+    pass # placeholder for the function implementation
+    # use soup to extract the relevant fields (e.g., title, headings, etc.) and apply the stemmer to each field's text.
+
+def computePositionalWeights(tokens: list[str], stemmer: Stemmer) -> dict[str, int]:
+    pass # placeholder for the function implementation
+    # compute positional weights based on the position of tokens in the document.
 
 """
 The function runs in O(n) time, where n is the number of key value pairs 

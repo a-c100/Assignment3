@@ -18,7 +18,7 @@ class SimHash():
         # append the fingerprint to the dictionary of fingerprints if it not near duplicate
         pass
 
-    def compute_simhash(self, tokens):
+    def compute_simhash(self, tokens, field_weights = None):
         # make a set of features w/ weights -> weights off of phrases and fields
         # reference the other func that computes the word frequencies and use that as the weight 
         # each word will get a hash value -> 64 bit hash value -> use the hashing func

@@ -18,7 +18,7 @@ def iter_json_files(root):
             yield os.path.join(dirpath, name) 
 
 
-def process_page(content) -> tuple[str, dict[str, int]]:
+def process_page(content) -> tuple[str, dict[str, int]]: 
     '''
     takes in the JSON file's content and parses it using BeautifulSoup
     with an HTML parser.
@@ -38,6 +38,9 @@ def process_page(content) -> tuple[str, dict[str, int]]:
     raw_text = soup.get_text(separator=" ", strip=True)
     tokens = tokenize(raw_text)
     stemmed_tokens = [stemmer.stem(token) for token in tokens]
+
+    # compute field weights -> create a new function in tokenizer.py that takes in the soup and stemmer and returns a dict of field weights
+    # return the field weights as a dict[str, int] -> key is the field name and value is the weight
 
     page_name = soup.title.get_text(strip=True) if soup.title else UNKNOWN_FILE_NAME
 
