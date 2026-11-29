@@ -17,3 +17,6 @@ Run
 ```
 python query.py
 ```
+
+### External Resources Used:
+* accessing tags with Beatiful Soup: https://www.tutorialspoint.com/beautiful_soup/beautiful_soup_get_text_inside_tag.htm
