@@ -3,7 +3,9 @@ from typing import NamedTuple
 from utils.extract_json import extract_and_read_json
 from utils.constants import UNKNOWN_FILE_NAME, DOCS_PER_PARTIAL, PARTIAL_DIR
 from utils.simhash import SimHash
+from utils.tokenizer import TokenInfo
 from math import log, log10
+
 import os
 import glob
 import shutil
@@ -12,8 +14,8 @@ class Posting(NamedTuple):
     ''' stores the document ID, the number of times a token appears, the field is appears in, and its positions in that document '''
     docID: int
     tokenCount: int
-    field: list[str]
-    positions: list[int]
+    field: dict[str, int] # field_name : count
+    positions: list[int] 
 
 
 class InvertedIndex():
@@ -48,7 +50,7 @@ class InvertedIndex():
         return docID
 
 
-    def add_word_to_index(self, token: str, count: int, field: list[str], pos: list[int], docID: int) -> None:
+    def add_word_to_index(self, token: str, count: int, field: dict[str, int], pos: list[int], docID: int) -> None:
         """
         Appends a Posting object to the list of documents mapped to token
 
@@ -120,13 +122,14 @@ class InvertedIndex():
         """
         return self._docNum - 1
 
-    def index_document(self, doc: str, tokens_map: dict[str, int], field_map: dict[str, list[str]], pos_map: dict[str, list[int]]) -> None:
+    def index_document(self, doc: str, tokens_map: dict[str, int], fp_map: dict[str, dict[dict[str,int], int]]) -> None:
         """
         Indexes a document, assigining doc an integer ID and extending the inverted index
 
         Args:
             doc (str): The name of the document being indexed
             tokens_map (dict[str, int]): A mapping of tokens to their frequency in doc
+            fp_map (dict[str, dict[dict[str,int], int]]): A mapping of tokens to their fields and positions
 
         Returns:
             None
@@ -137,7 +140,7 @@ class InvertedIndex():
         self._docLengths[docID] = doc_length
 
         for token in tokens_map:
-            self.add_word_to_index(token, tokens_map[token], field_map[token], pos_map[token], docID)
+            self.add_word_to_index(token, tokens_map[token], fp_map[token]['fields'], fp_map[token]['positions'], docID)
 
     def _write_partial(self, dir_path : str) -> None:
         """
@@ -205,13 +208,13 @@ class InvertedIndex():
         self._partialIndexCount = 0
 
         # creating index
-        for page_name, stemmed_token_map in extract_and_read_json(root_path):
+        for page_name, stemmed_token_map, field_position_map in extract_and_read_json(root_path):
             # using the simhash to detect near-duplicate documents and skip indexing them
 
             # if not self._simHash.compare_simhash(stemmed_token_map):
             #     continue
 
-            self.index_document(page_name, stemmed_token_map)
+            self.index_document(page_name, stemmed_token_map, field_position_map)
 
             if self.get_num_docs() % DOCS_PER_PARTIAL == 0:
                 self._write_partial(PARTIAL_DIR)
@@ -323,7 +326,7 @@ class InvertedIndex():
         results = []
 
         # iterate through candidate documents
-        for docid, tf in candidates:
+        for docid, tf, field_map, positions in candidates:
             total_tf = tf
             matched = True
 
