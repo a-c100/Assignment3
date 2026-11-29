@@ -47,13 +47,28 @@ def computeWordFrequencies(tokens : list[str]) -> dict[str, int] :
 
     return result
 
-def computeFieldWeights(soup, stemmer: Stemmer) -> dict[str, int]:
-    pass # placeholder for the function implementation
-    # use soup to extract the relevant fields (e.g., title, headings, etc.) and apply the stemmer to each field's text.
+def computeFieldsAndPositions(soup, stemmer: Stemmer, tokens: list[str]) -> dict[str, dict[str, int]]:
+    token_map = {}
+    important_fields = ['title', 'h1', 'h2', 'h3', 'b', 'strong', 'i', 'em', 'mark', 'ins', 'li', 'ol', 'ul', 'p', 'a']
 
-def computePositionalWeights(tokens: list[str], stemmer: Stemmer) -> dict[str, int]:
-    pass # placeholder for the function implementation
-    # compute positional weights based on the position of tokens in the document.
+    # enumerate tokens to get the positions of each token
+    for pos, token in enumerate(tokens):
+        stemmed_token = stemmer.stem(token)
+        # checking if token is in any imp fields
+        if stemmed_token not in token_map:
+            token_map[stemmed_token] = {"fields": {}, "positions": []}
+        token_map[stemmed_token]["positions"].append(pos)
+
+    # checking if token is in any imp fields 
+    for field in important_fields:
+        for field_text in soup.find_all(field): # find all tags of the field type
+            field_tokens = [stemmer.stem(token) for token in tokenize(field_text.get_text())] # convert raw tag text into stemmed tokens 
+            for token in field_tokens: 
+                if token in token_map: # safe guard, shouldn't happen!
+                    token_map[token]["fields"][field] = token_map[token]["fields"].get(field, 0) + 1
+
+    # return a dictionary where the key is the token and the value is a dictionary of fields where the num of token appears and the positions where the token appears
+    return token_map
 
 """
 The function runs in O(n) time, where n is the number of key value pairs 

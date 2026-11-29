@@ -45,7 +45,7 @@ def process_page(content) -> tuple[str, dict[str, int]]:
     page_name = soup.title.get_text(strip=True) if soup.title else UNKNOWN_FILE_NAME
 
     # can be modified back later to return list if we care about token position
-    return page_name, computeWordFrequencies(stemmed_tokens)
+    return page_name, computeWordFrequencies(stemmed_tokens), computeFieldsAndPositions(soup, stemmer, tokens)
 
 
 def extract_and_read_json(root_path):

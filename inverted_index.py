@@ -12,8 +12,8 @@ class Posting(NamedTuple):
     ''' stores the document ID, the number of times a token appears, the field is appears in, and its positions in that document '''
     docID: int
     tokenCount: int
-    field: int
-    positions: list[int] = None 
+    field: list[str]
+    positions: list[int]
 
 
 class InvertedIndex():
@@ -48,13 +48,15 @@ class InvertedIndex():
         return docID
 
 
-    def add_word_to_index(self, token: str, count: int, docID: int) -> None:
+    def add_word_to_index(self, token: str, count: int, field: list[str], pos: list[int], docID: int) -> None:
         """
         Appends a Posting object to the list of documents mapped to token
 
         Args:
             token (string): The word to index
             count (int): The frequency of token in the document
+            field (list[str]): The fields where the token appears
+            pos (list[int]): The positions where the token appears
             docID (int): The unique number assigned to the document where token appears
 
         Returns:
@@ -64,7 +66,7 @@ class InvertedIndex():
             self._invertedIndex[token] = list() 
 
         # add its docnum and its freq in doc to dict
-        docInf = Posting(docID, count) 
+        docInf = Posting(docID, count, field, pos) 
         self._invertedIndex[token].append(docInf)
     
 
@@ -118,7 +120,7 @@ class InvertedIndex():
         """
         return self._docNum - 1
 
-    def index_document(self, doc: str, tokens_map: dict[str, int]) -> None:
+    def index_document(self, doc: str, tokens_map: dict[str, int], field_map: dict[str, list[str]], pos_map: dict[str, list[int]]) -> None:
         """
         Indexes a document, assigining doc an integer ID and extending the inverted index
 
@@ -135,7 +137,7 @@ class InvertedIndex():
         self._docLengths[docID] = doc_length
 
         for token in tokens_map:
-            self.add_word_to_index(token, tokens_map[token], docID)
+            self.add_word_to_index(token, tokens_map[token], field_map[token], pos_map[token], docID)
 
     def _write_partial(self, dir_path : str) -> None:
         """
