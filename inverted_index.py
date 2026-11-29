@@ -184,7 +184,7 @@ class InvertedIndex():
             N = self.get_num_docs()
             for token, postings in merged.items():
                 idf = log((N + 1) / (len(postings) + 1)) + 1     # same idf as query time
-                for doc_id, count in postings:
+                for doc_id, count, *_ in postings:
                     w = (1 + log10(count)) * idf                 # same tf-idf weight as query time
                     norm_sq[doc_id] += w * w
 
@@ -337,7 +337,7 @@ class InvertedIndex():
                 return []
 
             # {doc ID: token count}
-            doc_freqs = {posting.docID : posting.count for posting in postings}
+            doc_freqs = {posting[0]: posting[1] for posting in postings}
 
             # calculate inverse document frequency - IDF(term, Document)
             idf = log((self.get_num_docs() + 1) / (len(postings) + 1)) + 1
