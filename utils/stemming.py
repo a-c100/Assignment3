@@ -96,6 +96,12 @@ class Stemmer():
                 elif word.endswith(('ll', 'ss', 'zz')):
                     pass
 
+                # if endings is ization -> replace with ize
+                if word.endswith('ization'):
+                    stem = word[:-7]
+                    if self.measure(stem) > 0:
+                        word = stem + 'ize'
+
                 # word ends in double consonant, remove last letter
                 elif len(word) >= 2 and word[-1] == word[-2] and not self.is_vowel(word[-1]):
                     word = word[:-1]
@@ -103,6 +109,7 @@ class Stemmer():
                 # add e if short word
                 elif len(word)<=3:
                     word += 'e'
+
 
         return word
 

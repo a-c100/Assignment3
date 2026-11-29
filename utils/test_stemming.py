@@ -1,4 +1,5 @@
-import stemming
+from utils import stemming
+from utils.extract_json import process_page
 
 def test_stemmer(word, expected):
     stemmer = stemming.Stemmer()
@@ -23,3 +24,27 @@ test_stemmer('falling', 'fall')
 test_stemmer('hoping', 'hope')
 
 test_stemmer('decolonization', 'decolonize')
+
+html = """
+<html>
+    <head>
+        <title>Fish</title>
+    </head>
+    <body>
+        <h1>Fish cat</h1>
+        <p>Fish dog <b>cat fish</b></p>
+    </body>
+</html>
+"""
+
+page_name, token_map = process_page(html)
+
+for token, info in token_map.items():
+    print(f"Token: {token}")
+    print(f"Count: {info.count}")
+    print(f"Fields: {info.field_map}")
+    print(f"Positions: {info.positions}")
+    print()
+
+print("Document length:",
+      sum(info.count for info in token_map.values()))
