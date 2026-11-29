@@ -1,7 +1,7 @@
 import json
 from typing import NamedTuple
 from utils.extract_json import extract_and_read_json
-from utils.constants import UNKNOWN_FILE_NAME, DOCS_PER_PARTIAL, PARTIAL_DIR
+from utils.constants import UNKNOWN_FILE_NAME, DOCS_PER_PARTIAL, PARTIAL_DIR, ALPHA, BETA
 from math import log, log10, sqrt
 from collections import defaultdict
 import os
@@ -338,14 +338,22 @@ class InvertedIndex():
                 return []
 
         # cosine similarity: query-term tf-idf sum normalized by document vector length
-        scores = {
-            doc_id: sum(
-                # (doc_freqs[doc_id] / self._docLengths[doc_id]) * idf
-                (1 + log10(doc_freqs[doc_id])) * idf
-                for doc_freqs, idf in term_data
-            ) / self._docNorms[doc_id]
-            for doc_id in matching_docs
-        }
+        k = len(term_data)
+        q_norm = sqrt(k)
+
+        raw, cos = {}, {}
+        for doc_id in matching_docs:
+            s = sum((1 + log10(doc_freqs[doc_id])) * idf
+                    for doc_freqs, idf in term_data)
+            raw[doc_id] = s                                    # tf-idf sum
+            cos[doc_id] = s / (self._docNorms[doc_id] * q_norm)  # cosine in [0, 1]
+
+        max_raw = max(raw.values())
+
+        scores = {}
+        for doc_id in matching_docs:
+            content = BETA * (raw[doc_id] / max_raw) + (1 - BETA) * cos[doc_id]
+            scores[doc_id] = ALPHA * content
 
         return sorted(scores.items(), key=lambda item: item[1], reverse=True)
     

@@ -9,3 +9,7 @@ PARTIAL_DIR : str = "partials"
 
 # number of docs per partial chunk
 DOCS_PER_PARTIAL : int = 50
+
+# constants to multiply
+ALPHA : float = 1.0
+BETA : float = 0.0
