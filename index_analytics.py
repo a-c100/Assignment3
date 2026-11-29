@@ -51,26 +51,8 @@ def analyzeInvertedIndex(root : str, json_save_folder : str, write_to_txt_file =
             print(f'Number of Documents: {indexer.get_num_docs()}', file=f)
             print(f'Index size on disk : {get_dict_disk_size_kb(index)} kb', file=f)
 
-        for key in index:
-            print(key, file=f)
-            for tup in index[key]:
-                print(f'\t{tup.docID} : {tup.tokenCount}', file=f)
-
-        for key in index:
-            print(f'{key} : {len(index[key])}', file=f)
-
     if json_save_folder != None:
         indexer.download_index_to_directory(json_save_folder)
-
-    for key in index:
-        print(key)
-        for tup in index[key]:
-            print(f'\t{tup.docID} : {tup.tokenCount}')
-
-    for key in index:
-        print(f'{key} : {len(index[key])}')
-
-
 
 
 if __name__ == '__main__':

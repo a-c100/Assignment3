@@ -22,5 +22,4 @@ def calculate_inverse_doc_frequency():
     """
     Measure rarity of word across corpus
     """
-    
     pass

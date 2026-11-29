@@ -9,9 +9,11 @@ import glob
 import shutil
 
 class Posting(NamedTuple):
-    ''' stores the document ID and the number of times a token appears in that document '''
+    ''' stores the document ID, the number of times a token appears, the field is appears in, and its positions in that document '''
     docID: int
     tokenCount: int
+    field: int
+    positions: list[int] = None 
 
 
 class InvertedIndex():
@@ -203,7 +205,7 @@ class InvertedIndex():
         # creating index
         for page_name, stemmed_token_map in extract_and_read_json(root_path):
             # using the simhash to detect near-duplicate documents and skip indexing them
-            
+
             # if not self._simHash.compare_simhash(stemmed_token_map):
             #     continue
 
@@ -360,7 +362,7 @@ class InvertedIndex():
 
         term_data = []
         for term in search_terms:
-            postings = self._invertedIndex.get(term)
+            postings = self._invertedIndex.get(term) 
             if not postings:
                 return []
 
