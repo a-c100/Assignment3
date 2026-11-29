@@ -1,0 +1,51 @@
+Enter your search query, '#' to change number of displayed results, or 'q' to exit:
+machine learning
+
+Search completed in 0.035353 seconds.
+2820 results found!
+
+https://www.ics.uci.edu/~ics1c/hw4/33.html 0.7167919426950075
+https://www.ics.uci.edu/~welling/publications/publications.html 0.6628161630583234
+https://cml.ics.uci.edu/2018/08/two-new-nsf-awards-in-machine-learning-for-sameer-singh/ 0.41819100028687284
+https://cml.ics.uci.edu/2006/10/2006_cmlnips/ 0.40681122869140873
+https://cml.ics.uci.edu/2018/03/workshop-for-the-philosophy-of-machine-learning/ 0.40516092884095745
+
+Enter your search query, '#' to change number of displayed results, or 'q' to exit:
+ACM
+
+Search completed in 0.031042 seconds.
+1623 results found!
+
+https://www.ics.uci.edu/~gmark/Home_page/Publications.html 0.7203483964233515
+https://cml.ics.uci.edu/2009/06/2009_smythaward/ 0.5435761405083216
+https://wics.ics.uci.edu/event/acm-x-wics-mock-technical-interview/ 0.5422224891970495
+https://wics.ics.uci.edu/event/week-6-northrop-grumman/ 0.5373542623983579
+https://www.ics.uci.edu/~eppstein/pubs/all.html 0.521877642953556
+
+Enter your search query, '#' to change number of displayed results, or 'q' to exit:
+master of software engineering
+
+Search completed in 0.093198 seconds.
+908 results found!
+
+https://mswe.ics.uci.edu/ 0.7507404809770242
+https://mswe.ics.uci.edu/program/ 0.6331524110735867
+https://mswe.ics.uci.edu/people/ 0.6330544492511397
+https://mswe.ics.uci.edu/admissions/ 0.6329441292109618
+https://mswe.ics.uci.edu/contact-us/ 0.6228783248895547
+
+Enter your search query, '#' to change number of displayed results, or 'q' to exit:
+cristina lopes
+
+Search completed in 0.030881 seconds.
+60 results found!
+
+https://www.informatics.uci.edu/explore/faculty-profiles/cristina-lopes/#content 0.7602415096780629
+https://www.ics.uci.edu/faculty/profiles/view_faculty.php?ucinetid=lopes 0.6365177299218079
+https://www.ics.uci.edu/~hsajnani/ 0.6063427577309525
+https://www.informatics.uci.edu/lopes-honored-with-2017-aito-test-of-time-award/#content 0.5574396055823039
+https://www.ics.uci.edu/community/news/notes/notes_2010.php 0.55362469393526
+
+Enter your search query, '#' to change number of displayed results, or 'q' to exit:
+q
+Shutting down...
