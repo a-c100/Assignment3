@@ -1,7 +1,7 @@
 import json
 from typing import NamedTuple
 from utils.extract_json import extract_and_read_json
-from utils.constants import UNKNOWN_FILE_NAME, DOCS_PER_PARTIAL, PARTIAL_DIR, ALPHA, BETA
+from utils.constants import UNKNOWN_FILE_NAME, DOCS_PER_PARTIAL, PARTIAL_DIR, ALPHA, BETA, FIELD_WEIGHTS
 from utils.simhash import SimHash
 from utils.tokenizer import TokenInfo
 from math import log, log10, sqrt
@@ -33,6 +33,7 @@ class InvertedIndex():
         self._partialDir = None
         self._simHash = SimHash() # simhash object for near-duplicate detection
         self._docNorms = dict()
+
 
     def assign_docID(self, doc: str) -> int:
         """
@@ -85,6 +86,7 @@ class InvertedIndex():
             dict: a mapping of tokens to a list of their Postings
         """
         return self._invertedIndex
+
     
     def get_document_map(self) -> dict[int, str]:
         """
@@ -124,6 +126,7 @@ class InvertedIndex():
         """
         return self._docNum - 1
 
+
     def index_document(self, doc: str, tokens_map: dict[str, TokenInfo]) -> None:
         """
         Indexes a document, assigining doc an integer ID and extending the inverted index
@@ -143,6 +146,7 @@ class InvertedIndex():
 
         for token in tokens_map:
             self.add_word_to_index(token, tokens_map[token].count, tokens_map[token].field_map, tokens_map[token].positions, docID)
+
 
     def _write_partial(self, dir_path : str) -> None:
         """
@@ -165,6 +169,7 @@ class InvertedIndex():
 
         # clear inverted index
         self._invertedIndex.clear()
+
 
     def _merge_partials(self, partial_dir, save_dir):
         os.makedirs(save_dir, exist_ok=True)
@@ -193,6 +198,7 @@ class InvertedIndex():
                     json.dump(merged, f)
 
         self._docNorms = {doc_id: sqrt(v) for doc_id, v in norm_sq.items()}
+
 
     def index_directory(self, root_path: str, save_dir_path: str | None = None) -> None:
         """
@@ -309,7 +315,12 @@ class InvertedIndex():
                     self._invertedIndex.update(json.load(f))
         except FileNotFoundError: return False
         return True
+
     
+    def compute_field_scores(self, field: dict[str, int]):
+        # field boost: 1 + P(t, D)
+        return sum(field[tag] * FIELD_WEIGHTS.get(tag, 0.0) for tag in field)
+
 
     # @TODO Add logic for partial indexes here to return to query function
     def get_postings(self, search_terms: list[str]) -> list[list[Posting]]:
@@ -325,12 +336,13 @@ class InvertedIndex():
         
         return postings
 
+
     #@TODO apply TF-IDF logic to post-processing of index creation, not in real-time querying
     def get_query_results(self, search_terms: list[str]) -> list[tuple[int, float]]:
         if not search_terms:
             return []
 
-        term_data = []
+        term_data = [] # -> [ ({doc_id, token_count}, idf)]
         for term in search_terms:
             postings = self._invertedIndex.get(term) 
             if not postings:
@@ -339,37 +351,51 @@ class InvertedIndex():
             # {doc ID: token count}
             doc_freqs = {posting[0]: posting[1] for posting in postings}
 
+            # # {doc ID: fields map}
+            doc_fields = {posting[0] : posting[2] for posting in postings}
+
             # calculate inverse document frequency - IDF(term, Document)
             idf = log((self.get_num_docs() + 1) / (len(postings) + 1)) + 1
 
-            term_data.append((doc_freqs, idf))
+            term_data.append((doc_freqs, idf, doc_fields)) 
 
         # retrieve first term's documents
-        matching_docs = set(term_data[0][0])
+        matching_docs = set(term_data[0][0]) 
 
         # use other term's documents to update the intersection
-        for doc_freqs, _ in term_data[1:]:
+        for doc_freqs, _, _ in term_data[1:]:
             matching_docs.intersection_update(doc_freqs)
             if not matching_docs:
                 return []
 
         # cosine similarity: query-term tf-idf sum normalized by document vector length
-        k = len(term_data)
+        k = len(term_data) 
         q_norm = sqrt(k)
 
-        raw, cos = {}, {}
-        for doc_id in matching_docs:
-            s = sum((1 + log10(doc_freqs[doc_id])) * idf
-                    for doc_freqs, idf in term_data)
-            raw[doc_id] = s                                    # tf-idf sum
-            cos[doc_id] = s / (self._docNorms[doc_id] * q_norm)  # cosine in [0, 1]
 
-        max_raw = max(raw.values())
+        # accounting for the weights in fields now
+        weighted, cos = {}, {}
+
+        for doc_id in matching_docs:
+            s = 0.0
+            ws = 0.0
+            for doc_freqs, idf, fields in term_data:
+                tf = 1 + log10(doc_freqs[doc_id])
+                tf_idf = tf * idf
+                # original tf-idf sum
+                s += tf_idf
+                # weighted tf-idf sum
+                ws += tf_idf * (1 + self.compute_field_scores(fields[doc_id])) # sum( tfidf(t, D) * (1 + P(t, D))
+
+            weighted[doc_id] = ws
+            cos[doc_id] = s / (self._docNorms[doc_id] * q_norm) # cos similarity -> tf-idf sum / doc_norm * q_norm
+
+        max_weighted = max(weighted.values()) # for normalization
 
         # Ranking formula: S(q, D) = alpha * [ beta * sum( tfidf(t, D) * (1 + P(t, D)) ) + (1 - beta) * cos(q, D)] * (1 + phi(q, D)) + (1 - alpha) * g(D)
         scores = {}
         for doc_id in matching_docs:
-            content = BETA * (raw[doc_id] / max_raw) + (1 - BETA) * cos[doc_id]
+            content = BETA * (weighted[doc_id] / max_weighted) + (1 - BETA) * cos[doc_id]
             scores[doc_id] = ALPHA * content
 
         return sorted(scores.items(), key=lambda item: item[1], reverse=True)
