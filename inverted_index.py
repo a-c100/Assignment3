@@ -2,7 +2,8 @@ import json
 from typing import NamedTuple
 from utils.extract_json import extract_and_read_json
 from utils.constants import UNKNOWN_FILE_NAME, DOCS_PER_PARTIAL, PARTIAL_DIR
-from math import log, log10
+from math import log, log10, sqrt
+from collections import defaultdict
 import os
 import glob
 import shutil
@@ -25,6 +26,7 @@ class InvertedIndex():
         self._docLengths = dict() # maps doc id to token count
         self._partialIndexCount = 0 # number of partial indexes
         self._partialDir = None
+        self._docNorms = dict()
 
     def assign_docID(self, doc: str) -> int:
         """
@@ -157,6 +159,7 @@ class InvertedIndex():
     def _merge_partials(self, partial_dir, save_dir):
         os.makedirs(save_dir, exist_ok=True)
         buckets = ['_'] + list('abcdefghijklmnopqrstuvwxyz')
+        norm_sq = defaultdict(float)
 
         for b in buckets:
             merged = {}
@@ -166,12 +169,22 @@ class InvertedIndex():
                 for token, postings in partial.items():
                     if _bucket(token) == b:
                         merged.setdefault(token, []).extend(postings)
+        
+            # norm accumulation
+            N = self.get_num_docs()
+            for token, postings in merged.items():
+                idf = log((N + 1) / (len(postings) + 1)) + 1     # same idf as query time
+                for doc_id, count in postings:
+                    w = (1 + log10(count)) * idf                 # same tf-idf weight as query time
+                    norm_sq[doc_id] += w * w
 
             if merged:
                 with open(f'{save_dir}/index_{b}.json', 'w') as f:
                     json.dump(merged, f)
 
-    def index_directory(self, root_path: str, save_dir_path: str = None) -> None:
+        self._docNorms = {doc_id: sqrt(v) for doc_id, v in norm_sq.items()}
+
+    def index_directory(self, root_path: str, save_dir_path: str | None = None) -> None:
         """
         Given a root directory, recursively iterates through all files and builds the inverted index
         Optionally saves the created inverted index to JSON files in a specified directory
@@ -239,6 +252,8 @@ class InvertedIndex():
             json.dump(self._docIDtoURL, json_file, indent=4)
         with open(f'{dir_path}/{InvertedIndex.JSON_DOC_LENGTHS_NAME}', "w") as json_file:
             json.dump(self._docLengths, json_file, indent=4)
+        with open(f'{dir_path}/docNorms.json', "w") as json_file:
+            json.dump(self._docNorms, json_file)
     
 
     def load_index_from_directory(self, dir_path) -> bool:
@@ -261,6 +276,10 @@ class InvertedIndex():
             # doc lengths: load from disk
             with open(f'{dir_path}/{InvertedIndex.JSON_DOC_LENGTHS_NAME}', "r") as f:
                 self._docLengths = {int(k): v for k, v in json.load(f).items()}
+
+            # doc norms: load from disk
+            with open(f'{dir_path}/docNorms.json', "r") as f:
+                self._docNorms = {int(k): v for k, v in json.load(f).items()}
 
             self._docNum = len(self._docIDtoURL) + 1
 
@@ -291,7 +310,7 @@ class InvertedIndex():
         return postings
 
     #@TODO apply TF-IDF logic to post-processing of index creation, not in real-time querying
-    def get_query_results_tf_idf(self, search_terms: list[str]) -> list[tuple[int, float]]:
+    def get_query_results(self, search_terms: list[str]) -> list[tuple[int, float]]:
         if not search_terms:
             return []
 
@@ -318,13 +337,13 @@ class InvertedIndex():
             if not matching_docs:
                 return []
 
-        # summation of scores of each document: TF * IDF
+        # cosine similarity: query-term tf-idf sum normalized by document vector length
         scores = {
             doc_id: sum(
-                (doc_freqs[doc_id] / self._docLengths[doc_id]) * idf
-                # (1 + log10(doc_freqs[doc_id])) * idf
+                # (doc_freqs[doc_id] / self._docLengths[doc_id]) * idf
+                (1 + log10(doc_freqs[doc_id])) * idf
                 for doc_freqs, idf in term_data
-            )
+            ) / self._docNorms[doc_id]
             for doc_id in matching_docs
         }
 
