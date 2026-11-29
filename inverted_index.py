@@ -1,10 +1,11 @@
 import json
 from typing import NamedTuple
 from utils.extract_json import extract_and_read_json
-from utils.constants import UNKNOWN_FILE_NAME, DOCS_PER_PARTIAL, PARTIAL_DIR
+from utils.constants import UNKNOWN_FILE_NAME, DOCS_PER_PARTIAL, PARTIAL_DIR, ALPHA, BETA
 from utils.simhash import SimHash
 from utils.tokenizer import TokenInfo
-from math import log, log10
+from math import log, log10, sqrt
+from collections import defaultdict
 
 import os
 import glob
@@ -31,6 +32,7 @@ class InvertedIndex():
         self._partialIndexCount = 0 # number of partial indexes
         self._partialDir = None
         self._simHash = SimHash() # simhash object for near-duplicate detection
+        self._docNorms = dict()
 
     def assign_docID(self, doc: str) -> int:
         """
@@ -167,6 +169,7 @@ class InvertedIndex():
     def _merge_partials(self, partial_dir, save_dir):
         os.makedirs(save_dir, exist_ok=True)
         buckets = ['_'] + list('abcdefghijklmnopqrstuvwxyz')
+        norm_sq = defaultdict(float)
 
         for b in buckets:
             merged = {}
@@ -176,12 +179,22 @@ class InvertedIndex():
                 for token, postings in partial.items():
                     if _bucket(token) == b:
                         merged.setdefault(token, []).extend(postings)
+        
+            # norm accumulation
+            N = self.get_num_docs()
+            for token, postings in merged.items():
+                idf = log((N + 1) / (len(postings) + 1)) + 1     # same idf as query time
+                for doc_id, count in postings:
+                    w = (1 + log10(count)) * idf                 # same tf-idf weight as query time
+                    norm_sq[doc_id] += w * w
 
             if merged:
                 with open(f'{save_dir}/index_{b}.json', 'w') as f:
                     json.dump(merged, f)
 
-    def index_directory(self, root_path: str, save_dir_path: str = None) -> None:
+        self._docNorms = {doc_id: sqrt(v) for doc_id, v in norm_sq.items()}
+
+    def index_directory(self, root_path: str, save_dir_path: str | None = None) -> None:
         """
         Given a root directory, recursively iterates through all files and builds the inverted index
         Optionally saves the created inverted index to JSON files in a specified directory
@@ -255,6 +268,8 @@ class InvertedIndex():
             json.dump(self._docIDtoURL, json_file, indent=4)
         with open(f'{dir_path}/{InvertedIndex.JSON_DOC_LENGTHS_NAME}', "w") as json_file:
             json.dump(self._docLengths, json_file, indent=4)
+        with open(f'{dir_path}/docNorms.json', "w") as json_file:
+            json.dump(self._docNorms, json_file)
     
 
     def load_index_from_directory(self, dir_path) -> bool:
@@ -277,6 +292,10 @@ class InvertedIndex():
             # doc lengths: load from disk
             with open(f'{dir_path}/{InvertedIndex.JSON_DOC_LENGTHS_NAME}', "r") as f:
                 self._docLengths = {int(k): v for k, v in json.load(f).items()}
+
+            # doc norms: load from disk
+            with open(f'{dir_path}/docNorms.json', "r") as f:
+                self._docNorms = {int(k): v for k, v in json.load(f).items()}
 
             self._docNum = len(self._docIDtoURL) + 1
 
@@ -306,62 +325,8 @@ class InvertedIndex():
         
         return postings
 
-
-    def get_query_results(self, search_terms: list[str]) -> list[tuple[int, int]]:
-        # retrieve postings for all query terms
-        postings = self.get_postings(search_terms)
-
-        # ensure valis postings
-        if not postings or any(not p for p in postings): return []
-
-        # process smallest posting lists first
-        postings.sort(key=len)
-
-        # shortest list provides our candidate documents
-        candidates = postings[0]
-
-        # one pointer for each remaining posting list
-        pointers = [0] * len(postings)
-
-        results = []
-
-        # iterate through candidate documents
-        for docid, tf, field_map, positions in candidates:
-            total_tf = tf
-            matched = True
-
-            # compare candidate against every other posting list
-            for i in range(1, len(postings)):
-                current_list = postings[i]
-                pointer = pointers[i]
-
-                # advance until we reach the candidate or pass it
-                while (pointer < len(current_list) and
-                    current_list[pointer][0] < docid):
-                    pointer += 1
-
-                pointers[i] = pointer
-
-                # candidate is missing from this posting list
-                if (pointer == len(current_list) or
-                        current_list[pointer][0] != docid):
-                    matched = False
-                    break
-
-                #@TODO: Adapt this for tf-idf scores
-                # accumulate term frequency
-                total_tf += current_list[pointer][1]
-
-            if matched:
-                results.append((docid, total_tf))
-
-        # rank by accumulated term frequency
-        results.sort(key=lambda item: item[1], reverse=True)
-
-        return results
-
     #@TODO apply TF-IDF logic to post-processing of index creation, not in real-time querying
-    def get_query_results_tf_idf(self, search_terms: list[str]) -> list[tuple[int, float]]:
+    def get_query_results(self, search_terms: list[str]) -> list[tuple[int, float]]:
         if not search_terms:
             return []
 
@@ -388,15 +353,23 @@ class InvertedIndex():
             if not matching_docs:
                 return []
 
-        # summation of scores of each document: TF * IDF
-        scores = {
-            doc_id: sum(
-                (doc_freqs[doc_id] / self._docLengths[doc_id]) * idf
-                # (1 + log10(doc_freqs[doc_id])) * idf
-                for doc_freqs, idf in term_data
-            )
-            for doc_id in matching_docs
-        }
+        # cosine similarity: query-term tf-idf sum normalized by document vector length
+        k = len(term_data)
+        q_norm = sqrt(k)
+
+        raw, cos = {}, {}
+        for doc_id in matching_docs:
+            s = sum((1 + log10(doc_freqs[doc_id])) * idf
+                    for doc_freqs, idf in term_data)
+            raw[doc_id] = s                                    # tf-idf sum
+            cos[doc_id] = s / (self._docNorms[doc_id] * q_norm)  # cosine in [0, 1]
+
+        max_raw = max(raw.values())
+
+        scores = {}
+        for doc_id in matching_docs:
+            content = BETA * (raw[doc_id] / max_raw) + (1 - BETA) * cos[doc_id]
+            scores[doc_id] = ALPHA * content
 
         return sorted(scores.items(), key=lambda item: item[1], reverse=True)
     
