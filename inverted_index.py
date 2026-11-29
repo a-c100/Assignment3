@@ -20,13 +20,15 @@ class InvertedIndex():
     JSON_DOC_LENGTHS_NAME = 'docLengths.json'
 
     def __init__(self):
-        self._invertedIndex = dict() # maps each token to its list of docs
+        self._invertedIndex = dict() # loaded map of token to its list of Postings
         self._docIDtoURL = dict() # maps doc ID's to their page name
-        self._docNum = 1 # keeping track of the
+        self._docNum = 1 # number of documents indexed - 1; current new doc ID to issue
         self._docLengths = dict() # maps doc id to token count
         self._partialIndexCount = 0 # number of partial indexes
-        self._partialDir = None
-        self._docNorms = dict()
+        self._docNorms = dict() # doc norms for document ranking
+        self._termOffsets = {} # byte offsets for partial index loading
+        self.f = None # open inverted index file object
+
 
     def assign_docID(self, doc: str) -> int:
         """
@@ -157,9 +159,23 @@ class InvertedIndex():
         self._invertedIndex.clear()
 
     def _merge_partials(self, partial_dir, save_dir):
+        """
+        Merges the partial indexes into sorted indexes by letter, then one final index text file 
+
+        Args:
+            dir_path (str): name of directory to save the partial index
+        Returns:
+            None
+        """
+        # for testing purposes
+        DELETE_PARTIAL_DIRECTORY = True
+        SAVE_INDIVIDUAL_LETTER_INDEXES = False
+
         os.makedirs(save_dir, exist_ok=True)
         buckets = ['_'] + list('abcdefghijklmnopqrstuvwxyz')
         norm_sq = defaultdict(float)
+        self._termOffsets = {}
+        out = open(f'{save_dir}/index.txt', 'wb')
 
         for b in buckets:
             merged = {}
@@ -178,13 +194,20 @@ class InvertedIndex():
                     w = (1 + log10(count)) * idf                 # same tf-idf weight as query time
                     norm_sq[doc_id] += w * w
 
-            if merged:
+            if merged and SAVE_INDIVIDUAL_LETTER_INDEXES:
                 with open(f'{save_dir}/index_{b}.json', 'w') as f:
                     json.dump(merged, f)
 
-        self._docNorms = {doc_id: sqrt(v) for doc_id, v in norm_sq.items()}
+            for token in sorted(merged):                                          # CHANGED (was: write index_{b}.json)
+                self._termOffsets[token] = out.tell()
+                line = token + '\t' + json.dumps(merged[token], separators=(',', ':')) + '\n'
+                out.write(line.encode('utf-8'))
 
-    def index_directory(self, root_path: str, save_dir_path: str | None = None) -> None:
+        out.close()                                                   # NEW
+        self._docNorms = {doc_id: sqrt(v) for doc_id, v in norm_sq.items()}
+        if DELETE_PARTIAL_DIRECTORY: shutil.rmtree(partial_dir)
+
+    def index_directory(self, root_path: str, save_dir_path: str = None) -> None: #add | None bro
         """
         Given a root directory, recursively iterates through all files and builds the inverted index
         Optionally saves the created inverted index to JSON files in a specified directory
@@ -224,12 +247,9 @@ class InvertedIndex():
 
         # merge partial docs
         self._merge_partials(PARTIAL_DIR, save_dir_path)
+        # self._merge_partials_OLD(PARTIAL_DIR, save_dir_path)
 
-        #@TODO: Based on get_query_results implementation, see if this sorting is neccessary 
-        # sort index for quick search lookup
-        # for token in self._invertedIndex:
-        #     self._invertedIndex[token] = sorted(self._invertedIndex[token], key = lambda posting: posting.tokenCount, reverse=True)
-            
+
         # save directory to json
         self.download_index_to_directory(save_dir_path)
 
@@ -246,17 +266,19 @@ class InvertedIndex():
         Returns:
             None
         """
-        with open(f'{dir_path}/{InvertedIndex.JSON_INDEX_NAME}', "w") as json_file:
-            json.dump(self._invertedIndex, json_file, indent=4)
+        # with open(f'{dir_path}/{InvertedIndex.JSON_INDEX_NAME}', "w") as json_file:
+        #     json.dump(self._invertedIndex, json_file, indent=4)
         with open(f'{dir_path}/{InvertedIndex.JSON_DOC_MAP_NAME}', "w") as json_file:
             json.dump(self._docIDtoURL, json_file, indent=4)
         with open(f'{dir_path}/{InvertedIndex.JSON_DOC_LENGTHS_NAME}', "w") as json_file:
             json.dump(self._docLengths, json_file, indent=4)
         with open(f'{dir_path}/docNorms.json', "w") as json_file:
             json.dump(self._docNorms, json_file)
+        with open(f'{dir_path}/termOffsets.json', "w") as json_file:   # NEW
+            json.dump(self._termOffsets, json_file)
     
 
-    def load_index_from_directory(self, dir_path) -> bool:
+    def load_index_attributes_from_directory(self, dir_path : str) -> bool:
         """
         Given a path to a directory, loads the inverted index from a JSON file, then
         loads the mapping of document IDs to URLs to another JSON file
@@ -281,21 +303,45 @@ class InvertedIndex():
             with open(f'{dir_path}/docNorms.json', "r") as f:
                 self._docNorms = {int(k): v for k, v in json.load(f).items()}
 
+            # term offsets: load from disk
+            with open(f'{dir_path}/termOffsets.json', "r") as f:
+                self._termOffsets = json.load(f)#{k: v for k, v in json.load(f).items()}
+
             self._docNum = len(self._docIDtoURL) + 1
 
-            # inverted index: merge every bucket file (buckets hold disjoint tokens)
-            self._invertedIndex = {}
-            bucket_files = glob.glob(f'{dir_path}/index_*.json')
-            if not bucket_files:
-                return False
-            for path in bucket_files:
-                with open(path, "r") as f:
-                    self._invertedIndex.update(json.load(f))
+
+            self.f = open(f'{dir_path}/index.txt', "rb")
+
         except FileNotFoundError: return False
         return True
     
 
-    # @TODO Add logic for partial indexes here to return to query function
+    def load_inverted_index_terms(self, query_terms : list[str]) -> bool:
+        """
+        Clears the current inverted index and rebuilds it for the list of query terms
+
+        Args:
+            dir_path (str): Path to the folder where the inverted index text file can be found
+
+        Returns:
+            None 
+        """
+
+        self._invertedIndex.clear()
+
+        for term in query_terms:
+            off = self._termOffsets.get(term)
+            if off is None: continue
+            self.f.seek(off)
+            _, data = self.f.readline().decode("utf-8").split("\t", 1)
+            self._invertedIndex[term] = json.loads(data)
+        
+        
+    
+    
+    ####### DEPRECATED: WILL BE REMOVED ########
+    #   access partial index directly, where terms will be loaded by the query function, 
+    #   or explicitly call get_query_results to fill it if empty
     def get_postings(self, search_terms: list[str]) -> list[list[Posting]]:
         postings = []
         if not search_terms: return []
@@ -309,7 +355,10 @@ class InvertedIndex():
         
         return postings
 
-    #@TODO apply TF-IDF logic to post-processing of index creation, not in real-time querying
+    #@TODO set intersection should be changed to union; 
+    # ranking allows for good results with boolean OR instead of AND
+    # Implementation should also be changed to pointer-based merge before final 
+    # submission for improved memory usage
     def get_query_results(self, search_terms: list[str]) -> list[tuple[int, float]]:
         if not search_terms:
             return []
@@ -357,5 +406,14 @@ class InvertedIndex():
 
         return sorted(scores.items(), key=lambda item: item[1], reverse=True)
     
-def _bucket(token):
+def _bucket(token: str) -> str:
+    """
+    Returns the first character of the token str
+
+    Args:
+        token (str): the token being processed
+
+    Returns:
+        str 
+    """
     return token[0] if token[0].isalpha() else '_'   # digits/symbols together
