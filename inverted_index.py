@@ -224,8 +224,8 @@ class InvertedIndex():
         for page_name, stemmed_token_map in extract_and_read_json(root_path):
             # using the simhash to detect near-duplicate documents and skip indexing them
 
-            # if not self._simHash.compare_simhash(stemmed_token_map):
-            #     continue
+            if self._simHash.compare_simhash(stemmed_token_map):
+                continue
 
             self.index_document(page_name, stemmed_token_map)
 
