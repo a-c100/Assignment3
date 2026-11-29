@@ -10,7 +10,7 @@ import os
 import glob
 import shutil
 
-class Posting(NamedTuple):
+class Posting(NamedTuple): # (docID, tokenCount, fields, positions)
     ''' stores the document ID, the number of times a token appears, the field is appears in, and its positions in that document '''
     docID: int
     tokenCount: int
@@ -372,7 +372,7 @@ class InvertedIndex():
                 return []
 
             # {doc ID: token count}
-            doc_freqs = dict(postings)
+            doc_freqs = {posting.docID : posting.count for posting in postings}
 
             # calculate inverse document frequency - IDF(term, Document)
             idf = log((self.get_num_docs() + 1) / (len(postings) + 1)) + 1
