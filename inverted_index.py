@@ -366,6 +366,7 @@ class InvertedIndex():
 
         max_raw = max(raw.values())
 
+        # Ranking formula: S(q, D) = alpha * [ beta * sum( tfidf(t, D) * (1 + P(t, D)) ) + (1 - beta) * cos(q, D)] * (1 + phi(q, D)) + (1 - alpha) * g(D)
         scores = {}
         for doc_id in matching_docs:
             content = BETA * (raw[doc_id] / max_raw) + (1 - BETA) * cos[doc_id]

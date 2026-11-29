@@ -13,3 +13,15 @@ DOCS_PER_PARTIAL : int = 50
 # constants to multiply
 ALPHA : float = 1.0
 BETA : float = 0.0
+
+# field weights to multiply
+FIELD_WEIGHTS = {
+    "title": 3.0,
+    "h1": 2.5,
+    "h2": 2.0,
+    "h3": 1.5,
+    "strong": 1.5,
+    "b": 1.5,
+    "em": 1.0,
+    "a": 0.5
+}
