@@ -122,7 +122,7 @@ class InvertedIndex():
         """
         return self._docNum - 1
 
-    def index_document(self, doc: str, tokens_map: dict[str, int], fp_map: dict[str, dict[dict[str,int], int]]) -> None:
+    def index_document(self, doc: str, tokens_map: dict[str, TokenInfo]) -> None:
         """
         Indexes a document, assigining doc an integer ID and extending the inverted index
 
@@ -135,12 +135,12 @@ class InvertedIndex():
             None
         """
         # docid to name mapping 
-        docID = self.assign_docID(doc) 
-        doc_length = sum(tokens_map.values()) 
+        docID = self.assign_docID(doc)
+        doc_length = sum(info.count for info in tokens_map.values()) 
         self._docLengths[docID] = doc_length
 
         for token in tokens_map:
-            self.add_word_to_index(token, tokens_map[token], fp_map[token]['fields'], fp_map[token]['positions'], docID)
+            self.add_word_to_index(token, tokens_map[token].count, tokens_map[token].field_map, tokens_map[token].positions, docID)
 
     def _write_partial(self, dir_path : str) -> None:
         """
@@ -208,13 +208,13 @@ class InvertedIndex():
         self._partialIndexCount = 0
 
         # creating index
-        for page_name, stemmed_token_map, field_position_map in extract_and_read_json(root_path):
+        for page_name, stemmed_token_map in extract_and_read_json(root_path):
             # using the simhash to detect near-duplicate documents and skip indexing them
 
             # if not self._simHash.compare_simhash(stemmed_token_map):
             #     continue
 
-            self.index_document(page_name, stemmed_token_map, field_position_map)
+            self.index_document(page_name, stemmed_token_map)
 
             if self.get_num_docs() % DOCS_PER_PARTIAL == 0:
                 self._write_partial(PARTIAL_DIR)

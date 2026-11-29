@@ -8,11 +8,18 @@ class TokenInfo():
     stores a tokens field map and positions in a document 
     """
     def __init__(self):
+        """ initializes the TokenInfo object with an empty field map and positions list """
         self.field_map = {} # field_name : count
         self.positions = [] # list of positions where token appears in document
 
-    def len(self):
+    @ property 
+    def count(self):
+        """ returns the number of times the token appears in the document """
         return len(self.positions)
+
+    def insert_field(self, field_name: str):
+        """ insert a field name into it's field map, then increment count of token in that field. if there isn't one, returns 0 but initializes to 1. """
+        self.field_map[field_name] = self.field_map.get(field_name, 0) + 1
 
 
 
@@ -48,14 +55,14 @@ def computeTokenInfo(soup, stemmer: Stemmer, tokens: list[str]) -> dict[str, Tok
             token_map[stemmed_token] = TokenInfo() # using a token info object to store field map and positions
         token_map[stemmed_token].positions.append(pos) 
 
-    # only going through important fields where we'll add the token to the field map and incrementing the count of the token in that field
+    # only going through important fields where we'll add the token to the field map and set the count of the token in that field
     for field in important_fields:
         for field_text in soup.find_all(field): # find all tags of the field type
             field_tokens = [stemmer.stem(token) for token in tokenize(field_text.get_text())] # convert raw tag text into stemmed tokens 
 
             for token in field_tokens: 
                 if token in token_map: # safe guard, all tokens should be in dict!
-                    token_map[token].fields[field] = token_map[token].fields.get(field, 0) + 1
+                    token_map[token].insert_field(field) # 
 
     # return dictionary where the key is the token and the value is a dictionary of fields counting how many times token appears in said field and the positions where the token appears
     return token_map

@@ -18,7 +18,7 @@ def iter_json_files(root):
             yield os.path.join(dirpath, name) 
 
 
-def process_page(content) -> tuple[str, dict[str, int], dict[str, dict[str, int]]]: 
+def process_page(content) -> tuple[str, dict]: 
     '''
     takes in the JSON file's content and parses it using BeautifulSoup
     with an HTML parser.
@@ -45,7 +45,7 @@ def process_page(content) -> tuple[str, dict[str, int], dict[str, dict[str, int]
     page_name = soup.title.get_text(strip=True) if soup.title else UNKNOWN_FILE_NAME
 
     # can be modified back later to return list if we care about token position
-    return page_name, computeWordFrequencies(stemmed_tokens), computeFieldsAndPositions(soup, stemmer, tokens)
+    return page_name, computeTokenInfo(soup, stemmer, tokens)
 
 
 def extract_and_read_json(root_path):
@@ -58,7 +58,7 @@ def extract_and_read_json(root_path):
         with open(path, "r", encoding="utf-8") as f:
             try: 
                 page = json.load(f)
-                _, stemmed_token_map, field_position_map = process_page(page["content"])
-                yield page["url"], stemmed_token_map, field_position_map
+                _, stemmed_token_map = process_page(page["content"])
+                yield page["url"], stemmed_token_map
             except UnicodeDecodeError:
                 continue
