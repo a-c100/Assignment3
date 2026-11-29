@@ -12,7 +12,7 @@ DOCS_PER_PARTIAL : int = 50
 
 # constants to multiply
 ALPHA : float = 1.0
-BETA : float = 0.0
+BETA : float = 0.7
 
 # field weights to multiply
 FIELD_WEIGHTS = {
