@@ -392,9 +392,7 @@ class InvertedIndex():
         return postings
 
 
-    #@TODO set intersection should be changed to union; 
-    # ranking allows for good results with boolean OR instead of AND
-    # Implementation should also be changed to pointer-based merge before final 
+    #@TODO Implementation should also be changed to pointer-based merge before final 
     # submission for improved memory usage
     def get_query_results(self, search_terms: list[str]) -> list[tuple[int, float]]:
         if not search_terms:
@@ -404,7 +402,7 @@ class InvertedIndex():
         for term in search_terms:
             postings = self._invertedIndex.get(term) 
             if not postings:
-                return []
+                continue # skip terms not in the index 
 
             # {doc ID: token count}
             doc_freqs = {posting[0]: posting[1] for posting in postings}
@@ -417,14 +415,14 @@ class InvertedIndex():
 
             term_data.append((doc_freqs, idf, doc_fields)) 
 
-        # retrieve first term's documents
-        matching_docs = set(term_data[0][0]) 
+        # none of the query terms exist in the index
+        if not term_data:
+            return []
 
-        # use other term's documents to update the intersection
-        for doc_freqs, _, _ in term_data[1:]:
-            matching_docs.intersection_update(doc_freqs)
-            if not matching_docs:
-                return []
+        # union of every term's documents
+        matching_docs = set()
+        for doc_freqs, _, _ in term_data:
+            matching_docs.update(doc_freqs)
 
         # cosine similarity: query-term tf-idf sum normalized by document vector length
         k = len(term_data) 
@@ -438,6 +436,10 @@ class InvertedIndex():
             s = 0.0
             ws = 0.0
             for doc_freqs, idf, fields in term_data:
+                # doc may not contain this term, so it contributes nothing
+                if doc_id not in doc_freqs:
+                    continue
+
                 tf = 1 + log10(doc_freqs[doc_id])
                 tf_idf = tf * idf
 
