@@ -32,7 +32,7 @@ def process_page(content) -> tuple[str, dict]:
     stemmer = Stemmer()
     
     #parse page
-    soup = BeautifulSoup(content, "html.parser")
+    soup = BeautifulSoup(content, "html5lib")
     
     # extracts text and tokenize and stem
     raw_text = soup.get_text(separator=" ", strip=True)
