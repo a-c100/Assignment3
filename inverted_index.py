@@ -373,27 +373,10 @@ class InvertedIndex():
             self.f.seek(off)
             _, data = self.f.readline().decode("utf-8").split("\t", 1)
             self._invertedIndex[term] = json.loads(data)
-        
-    
-    ####### DEPRECATED: WILL BE REMOVED ########
-    #   access partial index directly, where terms will be loaded by the query function, 
-    #   or explicitly call get_query_results to fill it if empty
-    def get_postings(self, search_terms: list[str]) -> list[list[Posting]]:
-        postings = []
-        if not search_terms: return []
-        for term in search_terms:
-            # function currently returns nothing if any search term in the list is invalid
-            # potentially continue instead if we want best results in spite of a faulty query term
-            if term not in self._invertedIndex:
-                return []
-
-            postings.append(self._invertedIndex[term])
-        
-        return postings
 
 
     #@TODO Implementation should also be changed to pointer-based merge before final 
-    # submission for improved memory usage
+    # submission for improved memory usage; add docstring when done
     def get_query_results(self, search_terms: list[str]) -> list[tuple[int, float]]:
         if not search_terms:
             return []
