@@ -3,6 +3,7 @@ from time import perf_counter
 from inverted_index import InvertedIndex
 from utils.constants import CORPUS_ROOT_PATH, JSON_DIRECTORY_NAME
 from utils.processing import process_query
+from utils.phrase import apply_phrase_weighting, phrase_terms
 
 # one shared stemmer so we don't rebuild it for every query
 _indexer = InvertedIndex()
@@ -61,6 +62,7 @@ def query_user_input(num_results : int = 5) -> None:
 
             # get query results
             results = _indexer.get_query_results(search_terms)
+            results = apply_phrase_weighting(results, phrase_terms(query), _indexer.get_inverted_index())
             elapsed_time = perf_counter() - start_time
 
             print(f'\nSearch completed in {elapsed_time:.6f} seconds.')
