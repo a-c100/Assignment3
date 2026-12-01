@@ -207,7 +207,7 @@ https://www.ics.uci.edu/~goodrich/teach/ics23/
 
 - cristina lopes:
 old:
-* time: 0.039344
+* time: 0.039344s
 * results: 215 results found!
 https://www.informatics.uci.edu/explore/faculty-profiles/cristina-lopes/#content 1.4974220555605329
 https://www.ics.uci.edu/~hsajnani/ 1.2115973689092052
@@ -216,7 +216,7 @@ https://www.informatics.uci.edu/lopes-honored-with-2017-aito-test-of-time-award/
 https://www.informatics.uci.edu/lopes-analyzes-big-code-with-funding-from-darpa/#content 1.0895646053970396
 
 new:
-* time: .039826 seconds.
+* time: .039826s
 * results: 218 results found!
 https://www.informatics.uci.edu/explore/faculty-profiles/cristina-lopes/#content 
 https://www.ics.uci.edu/~hsajnani/ 
@@ -226,7 +226,7 @@ https://www.informatics.uci.edu/lopes-featured-speaker-at-2016-opensimulator-com
 
 - ACM:
 old:
-* time: 0.042446
+* time: 0.042446s
 * results: 1617 results found!
 https://www.ics.uci.edu/~gmark/Home_page/Publications.html 0.7188764882233168
 https://cml.ics.uci.edu/2009/06/2009_smythaward/ 0.5337638481516267
@@ -235,13 +235,18 @@ https://www.ics.uci.edu/~eppstein/pubs/pubs.ff 0.521532771672389
 https://www.ics.uci.edu/~mjcarey/MJCarey_Publications.html 0.5145910080123727
 
 new:
-* time: 
-* results: 
+* time: 0.017596s
+* results: 1582 results found!
+https://www.ics.uci.edu/~gmark/Home_page/Publications.html 
+https://cml.ics.uci.edu/2009/06/2009_smythaward/ 
+https://www.ics.uci.edu/~eppstein/pubs/all.html 
+https://www.ics.uci.edu/~eppstein/pubs/pubs.ff 
+https://www.ics.uci.edu/~mjcarey/MJCarey_Publications.html 
 
 
 - artificial intelligence:
 old:
-* time: 0.020979
+* time: 0.020979s
 * results: 1014 results found!
 https://www.ics.uci.edu/~dechter/courses/ics-171/fall-06/ 1.5294735132074584
 https://www.ics.uci.edu/~dechter/courses/ics-171/fall-04/ 1.5293677165466606
@@ -250,8 +255,14 @@ https://www.ics.uci.edu/~rickl/courses/cs-171/2016-wq-cs171/CS-171-WQ-2016.htm 1
 https://www.ics.uci.edu/~rickl/courses/cs-171/2015-fq-cs171/CS-171-FQ-2015.htm 1.42738332214345
 
 new:
-* time: 
-* results: 
+* time: 0.034892s
+* results: 1016 results found!
+https://www.ics.uci.edu/~dechter/courses/ics-171/fall-06/ 
+https://www.ics.uci.edu/~dechter/courses/ics-171/fall-04/ 
+https://www.ics.uci.edu/~rickl/courses/cs-171/2016-wq-cs171/CS-171-WQ-2016.htm 
+https://www.ics.uci.edu/~rickl/courses/cs-171/2015-fq-cs171/CS-171-FQ-2015.htm 
+https://www.ics.uci.edu/~rickl/courses/cs-171/2015-wq-cs171/CS-171-WQ-2015.htm 
+
 
 
 - software engineering:
@@ -265,8 +276,13 @@ https://www.ics.uci.edu/~ziv/ooad/intro_to_se/sld008.htm 1.502737468138379
 https://www.ics.uci.edu/~ziv/ooad/intro_to_se/sld023.htm 1.4909611157196228
 
 new:
-* time: 
-* results: 
+* time: 0.090180s
+* results: 8234 results found!
+https://www.ics.uci.edu/~ziv/ooad/intro_to_se/tsld023.htm 
+https://www.ics.uci.edu/~ziv/ooad/intro_to_se/sld007.htm 
+https://www.ics.uci.edu/~ziv/ooad/intro_to_se/sld008.htm 
+https://www.ics.uci.edu/~ziv/ooad/intro_to_se/sld023.htm 
+https://www.ics.uci.edu/~ziv/ooad/intro_to_se/tsld001.htm 
 
 
 - David Eppstein:
@@ -280,8 +296,13 @@ https://www.ics.uci.edu/~eppstein/teach.html 1.469171222555494
 https://www.ics.uci.edu/~eppstein/software.html 1.4578831989469092
 
 new:
-* time: 
-* results: 
+* time: 0.035011s
+* results: 3276 results found!
+https://www.ics.uci.edu/~eppstein/research.html 
+https://www.ics.uci.edu/~eppstein/pubs/c-sub.html 
+https://www.ics.uci.edu/~eppstein/teach.html 
+https://www.ics.uci.edu/~eppstein/recmath.html 
+https://www.ics.uci.edu/~eppstein/software.html 
 
 
 - Michael Franz:
@@ -295,8 +316,13 @@ https://www.ics.uci.edu/community/news/notes/index 1.272199493360013
 https://www.cs.uci.edu/update-franz-dourish-formally-recognized-as-acm-fellows/ 1.252729335125529
 
 new:
-* time: 
-* results: 
+* time: 0.029846s
+* results: 1429 results found!
+https://www.ics.uci.edu/community/news/notes/notes_2007.php 
+https://www.ics.uci.edu/community/news/notes/notes_2009.php 
+https://www.ics.uci.edu/community/news/view_news.php?id=1064 
+https://www.ics.uci.edu/community/news/notes/index 
+https://www.cs.uci.edu/update-franz-dourish-formally-recognized-as-acm-fellows/ 
 
 
 - database management systems:
@@ -310,13 +336,18 @@ https://www.ics.uci.edu/~mjcarey/MJCarey_PhD_Students_Supervised.html 0.90364184
 http://www-db.ics.uci.edu/pages/research/das/index.shtml 0.8896259686067003
 
 new:
-* time: 
-* results: 
+* time: 0.091316s
+* results: 10383 results found!
+https://isg.ics.uci.edu/courses/ 
+https://www.ics.uci.edu/~mjcarey/MJCarey_Publications.html 
+https://www.ics.uci.edu/~wscacchi/Papers/Internet-Procurement/Internet_Procurement.html 
+https://www.ics.uci.edu/~mjcarey/MJCarey_PhD_Students_Supervised.html 
+http://www-db.ics.uci.edu/pages/research/das/index.shtml 
 
 
 - human computer interaction:
 old:
-* time: 0.091020
+* time: 0.091020s
 * results: 12319 results found!
 https://www.ics.uci.edu/~ics1c/hw4/33.html 1.4547896689454496
 https://www.ics.uci.edu/~kobsa/courses/ICS104/_notes/title.htm 1.1922301253835978
@@ -325,8 +356,13 @@ https://www.ics.uci.edu/~kobsa/courses/ICS104/_notes/index-left.htm 1.0731494770
 https://mhcid.ics.uci.edu/#content 0.9199604107616922
 
 new:
-* time: 
-* results: 
+* time: 0.077176s
+* results: 10500 results found!
+https://www.ics.uci.edu/~ics1c/hw4/33.html 
+https://www.ics.uci.edu/~kobsa/courses/ICS104/_notes/title.htm 
+https://www.ics.uci.edu/~kobsa/courses/ICS104/course-notes/whatishci.htm 
+https://www.ics.uci.edu/~kobsa/courses/ICS104/_notes/index-left.htm 
+https://mhcid.ics.uci.edu/#content
 
 
 - graduate admissions:
@@ -340,8 +376,13 @@ https://www.cs.uci.edu/current-graduate-students/ 1.2573488588099535
 https://www.cs.uci.edu/news/page/11/ 1.2002527664738094
 
 new:
-* time: 
-* results: 
+* time: 0.051281s
+* results: 3700 results found!
+https://www.informatics.uci.edu/admissions/graduate-application-process/#content 
+https://www.ics.uci.edu/grad/admissions/Prospective_ApplicationProcess.php 
+https://www.informatics.uci.edu/very-top-footer-menu-items/site-map/ 
+https://www.cs.uci.edu/current-graduate-students/ 
+https://www.cs.uci.edu/ucis-graduate-programs-shine-in-u-s-news-world-report-rankings/ 
 
 
 - machine learning research lab:
@@ -355,5 +396,10 @@ https://www.ics.uci.edu/~ics1c/hw4/33.html 0.5704875574363574
 https://cml.ics.uci.edu/category/news/?page=events&subPage=dss_schedule 0.530528146435147
 
 new:
-* time: 
-* results: 
+* time: 0.256416s
+* results: 12232 results found!
+https://www.ics.uci.edu/~welling/publications/publications.html 
+https://cml.ics.uci.edu/2019/09/research-funding-from-qualcomm-ai-ml-research-labs/ 
+https://www.ics.uci.edu/community/news/ 
+https://www.ics.uci.edu/~ics1c/hw4/33.html 
+
