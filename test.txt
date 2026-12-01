@@ -1,5 +1,16 @@
 Loading index from directory...
 
+
+
+
+
+PLEASE ADD A STRUCTURED LIST OF 20 QUERY TERMS, 10 WELL-PERFORMING AND 10 "ORIGINALLY" POOR-PERFORMING
+SO WE CAN GET THIS FILE READY FOR SUBMISSION, NOT *JUST* COPY/PASTE OUTPUT. 
+ty-Alex
+
+
+
+
 Enter your search query, '#' to change number of displayed results, or 'q' to exit:
 machine learning
 

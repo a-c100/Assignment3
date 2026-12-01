@@ -8,6 +8,13 @@ from utils.phrase import apply_phrase_weighting, phrase_terms
 # one shared stemmer so we don't rebuild it for every query
 _indexer = InvertedIndex()
 
+def print_help_info():
+    print('Options:')
+    print('q - Quit and exit program')
+    print('d - Toggle display of relevance score next to each URL result')
+    print('# - Configure number of displayed search results')
+
+
 def get_number_from_user_input() -> int:
     """
     Returns an integer from user input, or a default value on faulty input
@@ -39,18 +46,27 @@ def query_user_input(num_results : int = 5) -> None:
     Returns:
         None
     """
+    display_score_bool = False
+
     while True:
-        print("\nEnter your search query, '#' to change number of displayed results, or 'q' to exit:")
+        print("\nEnter your search query, (q)uit to exit, or (h)elp for more:")
         query = input()
+        q_len = len(query)
 
         # query empty check
         if not query : continue
 
-        if query[0].lower() == 'q':
+        if q_len==1 and query[0].lower() == 'q':
             print("Shutting down...")
             break
-        elif query[0] == '#':
+        elif q_len==1 and query == '#':
             num_results = get_number_from_user_input()
+        elif q_len==1 and query.lower() == 'h':
+            print_help_info()
+        elif q_len==1 and query.lower() == 'd':
+            display_score_bool = not display_score_bool
+            not_str = 'NOT ' if not display_score_bool else ''
+            print(f'Relevance scores will {not_str}be displayed!')
         else:
             # set up timer
             start_time = perf_counter()
@@ -75,7 +91,7 @@ def query_user_input(num_results : int = 5) -> None:
                 print(f'{num_found} results found!\n')
 
             for result in results[:num_results]:
-                print(_indexer._docIDtoURL[result[0]], result[1])
+                print(_indexer._docIDtoURL[result[0]], f' -> {result[1]}' if display_score_bool else '')
     
     if _indexer.f is not None:
         _indexer.f.close()
