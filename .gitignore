@@ -1,5 +1,7 @@
 # Corpus folder
 DEV
+ANALYST
+DataSources
 
 # python
 outputs/invertedMatrix.txt
