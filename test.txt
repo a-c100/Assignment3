@@ -6,122 +6,161 @@ it takes to execute each query
 
 - ICS student organizations:
 old:
-* time: 1.101876
+* time: 1.101876s
 * results: 18440 results found!
-https://www.ics.uci.edu/ugrad/resources/ICS_StudentOrgs.php 1.4589494795698217
-https://www.ics.uci.edu/ugrad/resources/index.php 0.9045247067545173
-https://www.ics.uci.edu/community/news/spotlight/spotlight_anteaterawards.php 0.8855902274759924
-https://www.ics.uci.edu/community/news/spotlight/ 0.8366727691920024
-https://www.ics.uci.edu/community/news/view_news.php?id=1165 0.7825315128480704
+https://www.ics.uci.edu/ugrad/resources/ICS_StudentOrgs.php 
+https://www.ics.uci.edu/ugrad/resources/index.php 
+https://www.ics.uci.edu/community/news/spotlight/spotlight_anteaterawards.php 
+https://www.ics.uci.edu/community/news/spotlight/ 
+https://www.ics.uci.edu/community/news/view_news.php?id=1165 
 
 new:
-* time: 
-* results: 
+* time: 0.134940s
+* results: 17421 results found!
+https://www.ics.uci.edu/ugrad/resources/ICS_StudentOrgs.php 
+https://www.ics.uci.edu/ugrad/resources/index.php 
+https://www.ics.uci.edu/community/news/spotlight/spotlight_anteaterawards.php 
+https://www.ics.uci.edu/community/news/spotlight/ 
+https://www.ics.uci.edu/community/news/view_news.php?id=1165 
 
 
 - machine learning:
 old:
-* time: 0.890021
+* time: 0.890021s
 * results: 7111 results found!
-https://www.ics.uci.edu/~welling/publications/publications.html 1.424649352918883
-https://cml.ics.uci.edu/2018/08/two-new-nsf-awards-in-machine-learning-for-sameer-singh/ 0.8632798382137603
-http://archive.ics.uci.edu/ml/machine-learning-databases/flags/ 0.8517211381851785
-http://archive.ics.uci.edu/ml/machine-learning-databases/housing/ 0.8494096238509596
-http://archive.ics.uci.edu/ml/machine-learning-databases/connect-4/ 0.845060475225955
+https://www.ics.uci.edu/~welling/publications/publications.html
+https://cml.ics.uci.edu/2018/08/two-new-nsf-awards-in-machine-learning-for-sameer-singh/ 
+http://archive.ics.uci.edu/ml/machine-learning-databases/flags/ 
+http://archive.ics.uci.edu/ml/machine-learning-databases/housing/ 
+http://archive.ics.uci.edu/ml/machine-learning-databases/connect-4/ 
 
 new:
-* time: 
-* results: 
+* time: 0.068148s
+* results: 6983 results found!
+https://www.ics.uci.edu/~welling/publications/publications.html 
+https://cml.ics.uci.edu/2018/08/two-new-nsf-awards-in-machine-learning-for-sameer-singh/ 
+http://archive.ics.uci.edu/ml/machine-learning-databases/00367/ 
+http://archive.ics.uci.edu/ml/machine-learning-databases/00414/ 
 
 
 - information retrieval:
 old:
-* time: 0.272124
+* time: 0.272124s
 * results: 14001 results found!
-https://ngs.ics.uci.edu/multimedia-information-retrieval-at-nus-1/ 1.2980226641276973
-http://www-db.ics.uci.edu/pages/research/mars/ 1.2839240355405692
-https://www.ics.uci.edu/~kay/courses/i141/hw/index.html 1.2814059452768416
-https://www.ics.uci.edu/~kay/courses/i141/refs.html 1.258479827654467
-https://ngs.ics.uci.edu/acm-multimedia-information-retrieval/ 1.2519770323875783
+https://ngs.ics.uci.edu/multimedia-information-retrieval-at-nus-1/ 
+http://www-db.ics.uci.edu/pages/research/mars/ 
+https://www.ics.uci.edu/~kay/courses/i141/hw/index.html 
+https://www.ics.uci.edu/~kay/courses/i141/refs.html 
+https://ngs.ics.uci.edu/acm-multimedia-information-retrieval/ 
 
 new:
-* time: 
-* results: 
+* time: 0.059946s
+* results: 12033 results found!
+https://ngs.ics.uci.edu/multimedia-information-retrieval-at-nus-1/ 
+https://www.ics.uci.edu/~kay/courses/i141/hw/index.html 
+https://www.ics.uci.edu/~kay/courses/i141/refs.html 
+https://ngs.ics.uci.edu/acm-multimedia-information-retrieval/ 
+https://ngs.ics.uci.edu/multimedia-information-retrieval-at-nus-2/ 
 
 
 - master of software engineering:
 old:
-* time: 0.232801
+* time: 0.232801s
 * results: 29518 results found!
-https://mswe.ics.uci.edu/ 1.4267974269370125
-https://mswe.ics.uci.edu/program/ 1.1958334156171735
-https://mswe.ics.uci.edu/people/ 1.1957919080311912
-https://mswe.ics.uci.edu/admissions/information_sessions/ 1.195736726586814
-https://mswe.ics.uci.edu/contact-us/ 1.1948932454754022
+https://mswe.ics.uci.edu/ 
+https://mswe.ics.uci.edu/program/ 
+https://mswe.ics.uci.edu/people/ 
+https://mswe.ics.uci.edu/admissions/information_sessions/ 
+https://mswe.ics.uci.edu/contact-us/ 
 
 new:
-* time: 
-* results: 
+* time: 0.176252s
+* results: 25889 results found!
+https://mswe.ics.uci.edu/ 
+https://mswe.ics.uci.edu/program/ 
+https://mswe.ics.uci.edu/contact-us/ 
+https://mswe.ics.uci.edu/career/resources-for-international-students/ 
+https://mswe.ics.uci.edu/people/faculty-staff/ 
 
 
 - computer vision:
 old:
-* time: 0.226125
+* time: 0.226125s
 * results: 11843 results found!
-https://www.cs.uci.edu/intel-parallel-universe-computer-vision-for-the-masses-bringing-computer-vision-to-the-open-web-platform/ 1.445764772950911
-https://cml.ics.uci.edu/2008/10/2008_vision/ 1.3686034286564388
-https://www.cs.uci.edu/cmtc-video-interview-aditi-majumder-discussing-computer-vision/ 1.3531498765474719
-https://www.ics.uci.edu/community/news/view_news.php?id=1318 1.2935183702890272
-https://ngs.ics.uci.edu/tag/computer-vision/ 1.2929498403171824
+https://www.cs.uci.edu/intel-parallel-universe-computer-vision-for-the-masses-bringing-computer-vision-to-the-open-web-platform/ 
+https://cml.ics.uci.edu/2008/10/2008_vision/ 
+https://www.cs.uci.edu/cmtc-video-interview-aditi-majumder-discussing-computer-vision/ 
+https://www.ics.uci.edu/community/news/view_news.php?id=1318 
+https://ngs.ics.uci.edu/tag/computer-vision/ 
 
 new:
-* time: 
-* results: 
+* time: 0.088403s
+* results: 10055 results found!
+https://www.cs.uci.edu/intel-parallel-universe-computer-vision-for-the-masses-bringing-computer-vision-to-the-open-web-platform/ 
+https://cml.ics.uci.edu/2008/10/2008_vision/ 
+https://www.cs.uci.edu/cmtc-video-interview-aditi-majumder-discussing-computer-vision/ 
+https://ngs.ics.uci.edu/tag/computer-vision/ 
+https://www.ics.uci.edu/community/news/view_news.php?id=1318 
 
 
 - computer science degree requirements:
 old:
 * time: 0.214372
 * results: 13686 results found!
-https://www.ics.uci.edu/~welling/publications/publications.html 0.7072135370397691
-https://www.ics.uci.edu/~rickl/courses/ics-h197/2012-fq-h197/ICS-H197-FQ-2012.htm 0.5766336984777262
-https://www.ics.uci.edu/~rickl/courses/ics-h197/2011-fq-h197/ICS-H197-FQ-2011.htm 0.5762123999846546
-https://www.informatics.uci.edu/contra-costa-times-university-of-california-pressured-to-count-computer-science-toward-high-school-math-requirement-richardson-quoted/ 0.5719876295199797
-https://www.ics.uci.edu/grad/degrees/degree_cs.php 0.5621630164697036
+https://www.ics.uci.edu/~welling/publications/publications.html 
+https://www.ics.uci.edu/~rickl/courses/ics-h197/2012-fq-h197/ICS-H197-FQ-2012.htm 
+https://www.ics.uci.edu/~rickl/courses/ics-h197/2011-fq-h197/ICS-H197-FQ-2011.htm 
+https://www.informatics.uci.edu/contra-costa-times-university-of-california-pressured-to-count-computer-science-toward-high-school-math-requirement-richardson-quoted/ 
+https://www.ics.uci.edu/grad/degrees/degree_cs.php 
 
 new:
-* time: 
-* results: 
+* time: 0.087707s
+* results: 11780 results found!
+https://www.ics.uci.edu/~welling/publications/publications.html 
+https://www.ics.uci.edu/~rickl/courses/ics-h197/2012-fq-h197/ICS-H197-FQ-2012.htm 
+https://www.ics.uci.edu/~rickl/courses/ics-h197/2011-fq-h197/ICS-H197-FQ-2011.htm 
+https://www.informatics.uci.edu/contra-costa-times-university-of-california-pressured-to-count-computer-science-toward-high-school-math-requirement-richardson-quoted/ 
+https://www.ics.uci.edu/grad/degrees/degree_cs.php 
 
 
 - computer science:
 old:
 * time: 0.208028
 * results: 12198 results found!
-https://www.ics.uci.edu/~welling/publications/publications.html 1.4139386739769684
-https://www.stat.uci.edu/ 1.1177933420863313
-https://wics.ics.uci.edu/about-us/ 1.035397586456371
-https://cml.ics.uci.edu/2011/09/2011_fellowships/#content 1.0305237702684433
-https://www.cs.uci.edu/ 1.0265869277871011
+https://www.ics.uci.edu/~welling/publications/publications.html 
+https://www.stat.uci.edu/ 
+https://wics.ics.uci.edu/about-us/ 
+https://cml.ics.uci.edu/2011/09/2011_fellowships/#content 
+https://www.cs.uci.edu/ 
 
 new:
-* time: 
-* results: 
+* time: 0.085618s
+* results: 10374 results found!
+https://www.ics.uci.edu/~welling/publications/publications.html 
+https://www.stat.uci.edu/ 
+https://wics.ics.uci.edu/about-us/ 
+https://cml.ics.uci.edu/2011/09/2011_fellowships/#content 
+https://www.cs.uci.edu/ 
 
 
 - informatics:
 old:
 * time: 0.131280
 * results: 3115 results found!
-https://www.ics.uci.edu/~andre/informatics122f2006/evaluation.html 0.7221466855878396
-https://www.ics.uci.edu/community/news/ 0.7089066721319252
-https://jgarcia.ics.uci.edu/%5C%22https:%5C/%5C/jgarcia.ics.uci.edu%5C/?p=412%5C#branding 0.6543516175629406
-https://www.cs.uci.edu/professor-baldi-awarded-nih-grant-to-develop-informatics-tools-to-analyze-circadian-rhythms/ 0.6409021395314852
-https://www.informatics.uci.edu/helping-people-improving-lives-through-informatics/ 0.6248473417040987
+https://www.ics.uci.edu/~andre/informatics122f2006/evaluation.html 
+https://www.ics.uci.edu/community/news/ 
+https://jgarcia.ics.uci.edu/%5C%22https:%5C/%5C/jgarcia.ics.uci.edu%5C/?p=412%5C#branding 
+https://www.cs.uci.edu/professor-baldi-awarded-nih-grant-to-develop-informatics-tools-to-analyze-circadian-rhythms/ 
+https://www.informatics.uci.edu/helping-people-improving-lives-through-informatics/ 
 
 new:
-* time: 
-* results: 
+* time: 0.032247s
+* results: 3111 results found!
+https://www.ics.uci.edu/~andre/informatics122f2006/evaluation.html 
+https://www.ics.uci.edu/community/news/ 
+https://jgarcia.ics.uci.edu/%5C%22https:%5C/%5C/jgarcia.ics.uci.edu%5C/?p=412%5C#branding 
+https://www.cs.uci.edu/professor-baldi-awarded-nih-grant-to-develop-informatics-tools-to-analyze-circadian-rhythms/ 
+https://www.informatics.uci.edu/helping-people-improving-lives-through-informatics/ 
 
 
 - undergraduate research opportunities:
@@ -135,13 +174,18 @@ https://www.informatics.uci.edu/professor-ruberg-honored-for-excellence-in-foste
 https://www.ics.uci.edu/community/news/view_news?id=1353 1.1482952891506706
 
 new:
-* time: 
-* results: 
+* time: 0.067634s
+* results: 7964 results found!
+https://honors.ics.uci.edu/other-research-and-honors-opportunities/ 
+https://www.ics.uci.edu/ugrad/honors/resources/other-research-and-honors-opportunities.php 
+https://www.ics.uci.edu/ugrad/resources/index.php 
+https://www.informatics.uci.edu/professor-ruberg-honored-for-excellence-in-fostering-undergraduate-research/#content 
+https://www.ics.uci.edu/community/news/view_news?id=1353 
 
 
 - data structures:
 old:
-* time: 0.091773
+* time: 0.091773s
 * results: 9099 results found!
 http://mondego.ics.uci.edu/datasets/maven-contents.txt 1.2816233818766807
 https://www.ics.uci.edu/~goodrich/teach/cs165/proj/ 1.2507152624464255
@@ -150,8 +194,13 @@ https://www.ics.uci.edu/~dillenco/compsci261p/hw/ 1.114668338555042
 https://www.ics.uci.edu/~goodrich/teach/ics23/ 1.1120173723201014
 
 new:
-* time: 
-* results: 
+* time: 0.068794s
+* results: 8608 results found!
+http://mondego.ics.uci.edu/datasets/maven-contents.txt 
+https://www.ics.uci.edu/~goodrich/teach/cs165/proj/ 
+https://www.ics.uci.edu/~dillenco/compsci261p/labs/ 
+https://www.ics.uci.edu/~dillenco/compsci261p/hw/ 
+https://www.ics.uci.edu/~goodrich/teach/ics23/ 
 
 
 10 WELL PERFORMING:
@@ -167,9 +216,13 @@ https://www.informatics.uci.edu/lopes-honored-with-2017-aito-test-of-time-award/
 https://www.informatics.uci.edu/lopes-analyzes-big-code-with-funding-from-darpa/#content 1.0895646053970396
 
 new:
-* time: 
-* results: 
-
+* time: .039826 seconds.
+* results: 218 results found!
+https://www.informatics.uci.edu/explore/faculty-profiles/cristina-lopes/#content 
+https://www.ics.uci.edu/~hsajnani/ 
+https://www.ics.uci.edu/community/news/notes/notes_2010.php 
+https://www.informatics.uci.edu/lopes-honored-with-2017-aito-test-of-time-award/#content 
+https://www.informatics.uci.edu/lopes-featured-speaker-at-2016-opensimulator-community-conference/#content 
 
 - ACM:
 old:
