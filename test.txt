@@ -1,256 +1,27 @@
-Loading index from directory...
-
-
-
-
-
 PLEASE ADD A STRUCTURED LIST OF 20 QUERY TERMS, 10 WELL-PERFORMING AND 10 "ORIGINALLY" POOR-PERFORMING
 SO WE CAN GET THIS FILE READY FOR SUBMISSION, NOT *JUST* COPY/PASTE OUTPUT. 
 ty-Alex
 
+10 ORIGINALLY POOR PERFORMIMG:
+- ICS student organizations 1.101876 ->
+- machine learning 0.890021s ->
+- information retrieval 0.272124 -> 
+- master of software engineering 0.232801 ->
+- computer vision 0.226125 ->
+- computer science degree requirements 0.214372 ->
+- computer science 0.208028 ->
+- informatics 0.131280 -> 
+- undergraduate research opportunities 0.094816 -> 
+- data structures 0.091773 -> 
 
-
-
-Enter your search query, '#' to change number of displayed results, or 'q' to exit:
-machine learning
-
-Search completed in 0.890021 seconds.
-7111 results found!
-
-https://www.ics.uci.edu/~welling/publications/publications.html 1.424649352918883
-https://cml.ics.uci.edu/2018/08/two-new-nsf-awards-in-machine-learning-for-sameer-singh/ 0.8632798382137603
-http://archive.ics.uci.edu/ml/machine-learning-databases/flags/ 0.8517211381851785
-http://archive.ics.uci.edu/ml/machine-learning-databases/housing/ 0.8494096238509596
-http://archive.ics.uci.edu/ml/machine-learning-databases/connect-4/ 0.845060475225955
-
-Enter your search query, '#' to change number of displayed results, or 'q' to exit:
-cristina lopes
-
-Search completed in 0.039344 seconds.
-215 results found!
-
-https://www.informatics.uci.edu/explore/faculty-profiles/cristina-lopes/#content 1.4974220555605329
-https://www.ics.uci.edu/~hsajnani/ 1.2115973689092052
-https://www.ics.uci.edu/community/news/notes/notes_2010.php 1.1074211802262925
-https://www.informatics.uci.edu/lopes-honored-with-2017-aito-test-of-time-award/#content 1.099138629931626
-https://www.informatics.uci.edu/lopes-analyzes-big-code-with-funding-from-darpa/#content 1.0895646053970396
-
-Enter your search query, '#' to change number of displayed results, or 'q' to exit:
-ACM
-
-Search completed in 0.042446 seconds.
-1617 results found!
-
-https://www.ics.uci.edu/~gmark/Home_page/Publications.html 0.7188764882233168
-https://cml.ics.uci.edu/2009/06/2009_smythaward/ 0.5337638481516267
-https://www.ics.uci.edu/~eppstein/pubs/all.html 0.5219398180093529
-https://www.ics.uci.edu/~eppstein/pubs/pubs.ff 0.521532771672389
-https://www.ics.uci.edu/~mjcarey/MJCarey_Publications.html 0.5145910080123727
-
-Enter your search query, '#' to change number of displayed results, or 'q' to exit:
-master of software engineering
-
-Search completed in 0.232801 seconds.
-29518 results found!
-
-https://mswe.ics.uci.edu/ 1.4267974269370125
-https://mswe.ics.uci.edu/program/ 1.1958334156171735
-https://mswe.ics.uci.edu/people/ 1.1957919080311912
-https://mswe.ics.uci.edu/admissions/information_sessions/ 1.195736726586814
-https://mswe.ics.uci.edu/contact-us/ 1.1948932454754022
-
-Enter your search query, '#' to change number of displayed results, or 'q' to exit:
-information retrieval
-
-Search completed in 0.272124 seconds.
-14001 results found!
-
-https://ngs.ics.uci.edu/multimedia-information-retrieval-at-nus-1/ 1.2980226641276973
-http://www-db.ics.uci.edu/pages/research/mars/ 1.2839240355405692
-https://www.ics.uci.edu/~kay/courses/i141/hw/index.html 1.2814059452768416
-https://www.ics.uci.edu/~kay/courses/i141/refs.html 1.258479827654467
-https://ngs.ics.uci.edu/acm-multimedia-information-retrieval/ 1.2519770323875783
-
-Enter your search query, '#' to change number of displayed results, or 'q' to exit:
-data structures
-
-Search completed in 0.091773 seconds.
-9099 results found!
-
-http://mondego.ics.uci.edu/datasets/maven-contents.txt 1.2816233818766807
-https://www.ics.uci.edu/~goodrich/teach/cs165/proj/ 1.2507152624464255
-https://www.ics.uci.edu/~dillenco/compsci261p/labs/ 1.154438208558507
-https://www.ics.uci.edu/~dillenco/compsci261p/hw/ 1.114668338555042
-https://www.ics.uci.edu/~goodrich/teach/ics23/ 1.1120173723201014
-
-Enter your search query, '#' to change number of displayed results, or 'q' to exit:
-artificial intelligence
-
-Search completed in 0.020979 seconds.
-1014 results found!
-
-https://www.ics.uci.edu/~dechter/courses/ics-171/fall-06/ 1.5294735132074584
-https://www.ics.uci.edu/~dechter/courses/ics-171/fall-04/ 1.5293677165466606
-https://ngs.ics.uci.edu/tag/artificial-intelligence/ 1.4354288830811182
-https://www.ics.uci.edu/~rickl/courses/cs-171/2016-wq-cs171/CS-171-WQ-2016.htm 1.428041545960726
-https://www.ics.uci.edu/~rickl/courses/cs-171/2015-fq-cs171/CS-171-FQ-2015.htm 1.42738332214345
-
-Enter your search query, '#' to change number of displayed results, or 'q' to exit:
-computer science
-
-Search completed in 0.208028 seconds.
-12198 results found!
-
-https://www.ics.uci.edu/~welling/publications/publications.html 1.4139386739769684
-https://www.stat.uci.edu/ 1.1177933420863313
-https://wics.ics.uci.edu/about-us/ 1.035397586456371
-https://cml.ics.uci.edu/2011/09/2011_fellowships/#content 1.0305237702684433
-https://www.cs.uci.edu/ 1.0265869277871011
-
-Enter your search query, '#' to change number of displayed results, or 'q' to exit:
-informatics
-
-Search completed in 0.131280 seconds.
-3115 results found!
-
-https://www.ics.uci.edu/~andre/informatics122f2006/evaluation.html 0.7221466855878396
-https://www.ics.uci.edu/community/news/ 0.7089066721319252
-https://jgarcia.ics.uci.edu/%5C%22https:%5C/%5C/jgarcia.ics.uci.edu%5C/?p=412%5C#branding 0.6543516175629406
-https://www.cs.uci.edu/professor-baldi-awarded-nih-grant-to-develop-informatics-tools-to-analyze-circadian-rhythms/ 0.6409021395314852
-https://www.informatics.uci.edu/helping-people-improving-lives-through-informatics/ 0.6248473417040987
-
-Enter your search query, '#' to change number of displayed results, or 'q' to exit:
-software engineering
-
-Search completed in 0.058633 seconds.
-10312 results found!
-
-https://www.ics.uci.edu/~ziv/ooad/intro_to_se/tsld023.htm 1.628251987511881
-https://www.ics.uci.edu/~ziv/ooad/intro_to_se/sld007.htm 1.5419126517369526
-https://www.ics.uci.edu/~ziv/ooad/intro_to_se/sld027.htm 1.5329914857386033
-https://www.ics.uci.edu/~ziv/ooad/intro_to_se/sld008.htm 1.502737468138379
-https://www.ics.uci.edu/~ziv/ooad/intro_to_se/sld023.htm 1.4909611157196228
-
-Enter your search query, '#' to change number of displayed results, or 'q' to exit:
-David Eppstein
-
-Search completed in 0.055971 seconds.
-3334 results found!
-
-https://www.ics.uci.edu/~eppstein/research.html 1.5171645732188461
-https://www.ics.uci.edu/~eppstein/pubs/c-sub.html 1.5146532172937162
-https://www.ics.uci.edu/~eppstein/recmath.html 1.484117692498096
-https://www.ics.uci.edu/~eppstein/teach.html 1.469171222555494
-https://www.ics.uci.edu/~eppstein/software.html 1.4578831989469092
-
-Enter your search query, '#' to change number of displayed results, or 'q' to exit:
-Michael Franz
-
-Search completed in 0.048065 seconds.
-1458 results found!
-
-https://www.ics.uci.edu/community/news/notes/notes_2007.php 1.42918979585521
-https://www.ics.uci.edu/community/news/notes/notes_2009.php 1.383992569150259
-https://www.ics.uci.edu/community/news/view_news.php?id=1064 1.2991763054753855
-https://www.ics.uci.edu/community/news/notes/index 1.272199493360013
-https://www.cs.uci.edu/update-franz-dourish-formally-recognized-as-acm-fellows/ 1.252729335125529
-
-Enter your search query, '#' to change number of displayed results, or 'q' to exit:
-computer vision
-
-Search completed in 0.226125 seconds.
-11843 results found!
-
-https://www.cs.uci.edu/intel-parallel-universe-computer-vision-for-the-masses-bringing-computer-vision-to-the-open-web-platform/ 1.445764772950911
-https://cml.ics.uci.edu/2008/10/2008_vision/ 1.3686034286564388
-https://www.cs.uci.edu/cmtc-video-interview-aditi-majumder-discussing-computer-vision/ 1.3531498765474719
-https://www.ics.uci.edu/community/news/view_news.php?id=1318 1.2935183702890272
-https://ngs.ics.uci.edu/tag/computer-vision/ 1.2929498403171824
-
-Enter your search query, '#' to change number of displayed results, or 'q' to exit:
-database management systems
-
-Search completed in 0.065249 seconds.
-10530 results found!
-
-https://isg.ics.uci.edu/courses/ 1.1952297803854235
-https://www.ics.uci.edu/~mjcarey/MJCarey_Publications.html 1.109186422351735
-https://www.ics.uci.edu/~wscacchi/Papers/Internet-Procurement/Internet_Procurement.html 0.9294382863408407
-https://www.ics.uci.edu/~mjcarey/MJCarey_PhD_Students_Supervised.html 0.9036418437465932
-http://www-db.ics.uci.edu/pages/research/das/index.shtml 0.8896259686067003
-
-Enter your search query, '#' to change number of displayed results, or 'q' to exit:
-human computer interaction
-
-Search completed in 0.091020 seconds.
-12319 results found!
-
-https://www.ics.uci.edu/~ics1c/hw4/33.html 1.4547896689454496
-https://www.ics.uci.edu/~kobsa/courses/ICS104/_notes/title.htm 1.1922301253835978
-https://www.ics.uci.edu/~kobsa/courses/ICS104/course-notes/whatishci.htm 1.1292543770289243
-https://www.ics.uci.edu/~kobsa/courses/ICS104/_notes/index-left.htm 1.0731494770688952
-https://mhcid.ics.uci.edu/#content 0.9199604107616922
-
-Enter your search query, '#' to change number of displayed results, or 'q' to exit:
-undergraduate research opportunities
-
-Search completed in 0.094816 seconds.
-7954 results found!
-
-https://honors.ics.uci.edu/other-research-and-honors-opportunities/ 1.3767091445203836
-https://www.ics.uci.edu/ugrad/honors/resources/other-research-and-honors-opportunities.php 1.2767769440906105
-https://www.ics.uci.edu/ugrad/resources/index.php 1.2586176393738315
-https://www.informatics.uci.edu/professor-ruberg-honored-for-excellence-in-fostering-undergraduate-research/#content 1.2529108262670483
-https://www.ics.uci.edu/community/news/view_news?id=1353 1.1482952891506706
-
-Enter your search query, '#' to change number of displayed results, or 'q' to exit:
-computer science degree requirements
-
-Search completed in 0.214372 seconds.
-13686 results found!
-
-https://www.ics.uci.edu/~welling/publications/publications.html 0.7072135370397691
-https://www.ics.uci.edu/~rickl/courses/ics-h197/2012-fq-h197/ICS-H197-FQ-2012.htm 0.5766336984777262
-https://www.ics.uci.edu/~rickl/courses/ics-h197/2011-fq-h197/ICS-H197-FQ-2011.htm 0.5762123999846546
-https://www.informatics.uci.edu/contra-costa-times-university-of-california-pressured-to-count-computer-science-toward-high-school-math-requirement-richardson-quoted/ 0.5719876295199797
-https://www.ics.uci.edu/grad/degrees/degree_cs.php 0.5621630164697036
-
-Enter your search query, '#' to change number of displayed results, or 'q' to exit:
-ICS student organizations
-
-Search completed in 1.101876 seconds.
-18440 results found!
-
-https://www.ics.uci.edu/ugrad/resources/ICS_StudentOrgs.php 1.4589494795698217
-https://www.ics.uci.edu/ugrad/resources/index.php 0.9045247067545173
-https://www.ics.uci.edu/community/news/spotlight/spotlight_anteaterawards.php 0.8855902274759924
-https://www.ics.uci.edu/community/news/spotlight/ 0.8366727691920024
-https://www.ics.uci.edu/community/news/view_news.php?id=1165 0.7825315128480704
-
-Enter your search query, '#' to change number of displayed results, or 'q' to exit:
-graduate admissions
-
-Search completed in 0.047636 seconds.
-3718 results found!
-
-https://www.informatics.uci.edu/admissions/graduate-application-process/#content 1.3388695238894726
-https://www.ics.uci.edu/grad/admissions/Prospective_ApplicationProcess.php 1.3098803201146854
-https://www.informatics.uci.edu/very-top-footer-menu-items/site-map/ 1.2791104242850702
-https://www.cs.uci.edu/current-graduate-students/ 1.2573488588099535
-https://www.cs.uci.edu/news/page/11/ 1.2002527664738094
-
-Enter your search query, '#' to change number of displayed results, or 'q' to exit:
-machine learning research lab
-
-Search completed in 0.089005 seconds.
-12389 results found!
-
-https://www.ics.uci.edu/~welling/publications/publications.html 0.7111608450106803
-https://cml.ics.uci.edu/2019/09/research-funding-from-qualcomm-ai-ml-research-labs/ 0.5973548537370236
-https://www.ics.uci.edu/community/news/ 0.5787898057421331
-https://www.ics.uci.edu/~ics1c/hw4/33.html 0.5704875574363574
-https://cml.ics.uci.edu/category/news/?page=events&subPage=dss_schedule 0.530528146435147
-
-Enter your search query, '#' to change number of displayed results, or 'q' to exit:
-q
-Shutting down...
+10 WELL PERFORMING:
+- cristina lopes 0.039344s ->
+- ACM 0.042446s ->
+- artificial intelligence 0.020979 ->
+- software engineering 0.058633 ->
+- David Eppstein 0.055971 ->
+- Michael Franz 0.048065 ->
+- database management systems 0.065249 ->
+- human computer interaction 0.091020 ->
+- graduate admissions 0.047636 ->
+- machine learning research lab 0.089005 ->
