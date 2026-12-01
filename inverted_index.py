@@ -22,20 +22,16 @@ class Posting(NamedTuple): # (docID, tokenCount, fieldScore, positions)
 class InvertedIndex():
     JSON_INDEX_NAME = 'invertedIndex.json'
     JSON_DOC_MAP_NAME = 'docMap.json'
-    JSON_DOC_LENGTHS_NAME = 'docLengths.json'
 
     def __init__(self):
         self._invertedIndex = dict() # loaded map of token to its list of Postings
         self._docIDtoURL = dict() # maps doc ID's to their page name
         self._docNum = 1 # number of documents indexed - 1; current new doc ID to issue
-        self._docLengths = dict() # maps doc id to token count
         self._partialIndexCount = 0 # number of partial indexes
         self._simHash = SimHash() # simhash object for near-duplicate detection
         self._docNorms = dict() # doc norms for document ranking
         self._termOffsets = {} # byte offsets for partial index loading
         self.f = None # open inverted index file object
-
-
 
     def assign_docID(self, doc: str) -> int:
         """
@@ -143,8 +139,6 @@ class InvertedIndex():
         """
         # docid to name mapping 
         docID = self.assign_docID(doc)
-        doc_length = sum(info.count for info in tokens_map.values()) 
-        self._docLengths[docID] = doc_length
 
         for token in tokens_map:
             self.add_word_to_index(token, tokens_map[token].count, tokens_map[token].field_map, tokens_map[token].positions, docID)
@@ -304,8 +298,6 @@ class InvertedIndex():
         #     json.dump(self._invertedIndex, json_file, indent=4)
         with open(f'{dir_path}/{InvertedIndex.JSON_DOC_MAP_NAME}', "w") as json_file:
             json.dump(self._docIDtoURL, json_file, indent=4)
-        with open(f'{dir_path}/{InvertedIndex.JSON_DOC_LENGTHS_NAME}', "w") as json_file:
-            json.dump(self._docLengths, json_file, indent=4)
         with open(f'{dir_path}/docNorms.json', "w") as json_file:
             json.dump(self._docNorms, json_file)
         with open(f'{dir_path}/termOffsets.json', "w") as json_file:   # NEW
@@ -328,10 +320,6 @@ class InvertedIndex():
             # doc map: JSON keys come back as strings, so convert to int
             with open(f'{dir_path}/{InvertedIndex.JSON_DOC_MAP_NAME}', "r") as f:
                 self._docIDtoURL = {int(k): v for k, v in json.load(f).items()}
-
-            # doc lengths: load from disk
-            with open(f'{dir_path}/{InvertedIndex.JSON_DOC_LENGTHS_NAME}', "r") as f:
-                self._docLengths = {int(k): v for k, v in json.load(f).items()}
 
             # doc norms: load from disk
             with open(f'{dir_path}/docNorms.json', "r") as f:
