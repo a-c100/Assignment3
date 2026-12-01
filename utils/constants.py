@@ -1,7 +1,7 @@
 UNKNOWN_FILE_NAME : str = 'Untitled'
 
 # "Data Sources/ANALYST" for testing, "DEV" for actual
-CORPUS_ROOT_PATH : str = 'Data Sources/ANALYST'
+CORPUS_ROOT_PATH : str = 'DataSources/DEV'
 JSON_DIRECTORY_NAME : str = 'indexFolder'
 
 # directory to store partial documents: partials/
