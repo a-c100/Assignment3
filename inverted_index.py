@@ -1,5 +1,5 @@
 import json
-from typing import NamedTuple
+from typing import NamedTuple, Union
 from utils.extract_json import extract_and_read_json
 from utils.constants import UNKNOWN_FILE_NAME, DOCS_PER_PARTIAL, PARTIAL_DIR, ALPHA, BETA, FIELD_BOOSTS
 from utils.simhash import SimHash
@@ -11,11 +11,11 @@ import os
 import glob
 import shutil
 
-class Posting(NamedTuple): # (docID, tokenCount, fields, positions)
-    ''' stores the document ID, the number of times a token appears, the field is appears in, and its positions in that document '''
+class Posting(NamedTuple): # (docID, tokenCount, fieldScore, positions)
+    ''' stores the document ID, token count, normalized field score, and positions '''
     docID: int
     tokenCount: int
-    field: dict[str, int] # field_name : count
+    fieldScore: float
     positions: list[int] 
 
 
@@ -73,7 +73,7 @@ class InvertedIndex():
             self._invertedIndex[token] = list() 
 
         # add its docnum and its freq in doc to dict
-        docInf = Posting(docID, count, field, pos) 
+        docInf = Posting(docID, count, self.compute_field_scores(field, count), pos)
         self._invertedIndex[token].append(docInf)
     
 
@@ -201,13 +201,20 @@ class InvertedIndex():
                     if _bucket(token) == b:
                         merged.setdefault(token, []).extend(postings)
         
-            # norm accumulation
+            # Precompute corpus-dependent posting weights so searches only need
+            # to accumulate scores for the query terms.
             N = self.get_num_docs()
             for token, postings in merged.items():
                 idf = log((N + 1) / (len(postings) + 1)) + 1     # same idf as query time
-                for doc_id, count, *_ in postings:
-                    w = (1 + log10(count)) * idf                 # same tf-idf weight as query time
-                    norm_sq[doc_id] += w * w
+                weighted_postings = []
+                for doc_id, count, field_score, positions in postings:
+                    tf_idf = (1 + log10(count)) * idf
+                    weighted_tf_idf = tf_idf * (1 + field_score)
+                    norm_sq[doc_id] += tf_idf * tf_idf
+                    weighted_postings.append(
+                        [doc_id, tf_idf, weighted_tf_idf, positions]
+                    )
+                merged[token] = weighted_postings
 
             if merged and SAVE_INDIVIDUAL_LETTER_INDEXES:
                 with open(f'{save_dir}/index_{b}.json', 'w') as f:
@@ -343,7 +350,11 @@ class InvertedIndex():
         return True
 
 
-    def compute_field_scores(self, field: dict[str, int], count: int) -> float:
+    def compute_field_scores(self, field: Union[dict[str, int], float], count: int) -> float:
+        # New indexes store this normalized value; dictionaries are legacy indexes.
+        if isinstance(field, (int, float)):
+            return float(field)
+
         # values = field 
         field_score = 0.0
 
@@ -381,66 +392,42 @@ class InvertedIndex():
         if not search_terms:
             return []
 
-        term_data = [] # -> [ ({doc_id, token_count}, idf)]
+        weighted_scores = defaultdict(float)
+        cosine_scores = defaultdict(float)
+        terms_found = 0
+
         for term in search_terms:
             postings = self._invertedIndex.get(term) 
             if not postings:
                 continue # skip terms not in the index 
 
-            # {doc ID: token count}
-            doc_freqs = {posting[0]: posting[1] for posting in postings}
+            terms_found += 1
+            if isinstance(postings[0][2], dict):
+                # Legacy indexes stored counts and field maps in each posting.
+                idf = log((self.get_num_docs() + 1) / (len(postings) + 1)) + 1
+                for doc_id, count, fields, _ in postings:
+                    tf_idf = (1 + log10(count)) * idf
+                    weighted_scores[doc_id] += tf_idf * (
+                        1 + self.compute_field_scores(fields, count)
+                    )
+                    cosine_scores[doc_id] += tf_idf
+            else:
+                # Current indexes store precomputed tf-idf and field-weighted values.
+                for doc_id, tf_idf, weighted_tf_idf, _ in postings:
+                    weighted_scores[doc_id] += weighted_tf_idf
+                    cosine_scores[doc_id] += tf_idf
 
-            # # {doc ID: fields map}
-            doc_fields = {posting[0] : posting[2] for posting in postings}
-
-            # calculate inverse document frequency - IDF(term, Document)
-            idf = log((self.get_num_docs() + 1) / (len(postings) + 1)) + 1
-
-            term_data.append((doc_freqs, idf, doc_fields)) 
-
-        # none of the query terms exist in the index
-        if not term_data:
+        if not weighted_scores:
             return []
 
-        # union of every term's documents
-        matching_docs = set()
-        for doc_freqs, _, _ in term_data:
-            matching_docs.update(doc_freqs)
-
-        # cosine similarity: query-term tf-idf sum normalized by document vector length
-        k = len(term_data) 
-        q_norm = sqrt(k)
-
-
-        # accounting for the weights in fields now
-        weighted, cos = {}, {}
-
-        for doc_id in matching_docs:
-            s = 0.0
-            ws = 0.0
-            for doc_freqs, idf, fields in term_data:
-                # doc may not contain this term, so it contributes nothing
-                if doc_id not in doc_freqs:
-                    continue
-
-                tf = 1 + log10(doc_freqs[doc_id])
-                tf_idf = tf * idf
-
-                # original tf-idf sum
-                s += tf_idf
-
-                # weighted tf-idf sum -> self.compute_field_scores(fields[doc_id], doc_freqs[doc_id]) == P(t,D)
-                ws += tf_idf * (1 + self.compute_field_scores(fields[doc_id], doc_freqs[doc_id]))
-
-            weighted[doc_id] = ws
-            cos[doc_id] = s / (self._docNorms[doc_id] * q_norm) # cos similarity -> tf-idf sum / doc_norm * q_norm
-
-        max_weighted = max(weighted.values()) # for normalization
+        q_norm = sqrt(terms_found)
+        max_weighted = max(weighted_scores.values())
 
         # Ranking formula: S(q, D) = alpha * [ beta * sum( tfidf(t, D) * (1 + P(t, D)) ) + (1 - beta) * cos(q, D)] * (1 + phi(q, D)) + (1 - alpha) * g(D)
         scores = {}
-        for doc_id in matching_docs:
-            content = BETA * (weighted[doc_id] / max_weighted) + (1 - BETA) * cos[doc_id]
+        for doc_id, weighted_score in weighted_scores.items():
+            cosine = cosine_scores[doc_id] / (self._docNorms[doc_id] * q_norm)
+            content = BETA * (weighted_score / max_weighted) + (1 - BETA) * cosine
             scores[doc_id] = ALPHA * content
 
         return sorted(scores.items(), key=lambda item: item[1], reverse=True)

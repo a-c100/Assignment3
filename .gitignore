@@ -13,5 +13,7 @@ outputs/*
 indexFolder
 partials/
 
+savedIndex
+
 # zip files
 *.zip
