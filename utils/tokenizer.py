@@ -42,7 +42,24 @@ def tokenize(text) -> list[str]:
     })
 
     # translates the text to lowercase, applies the rules, removes white spaces then returns 
-    return text.lower().translate(translator).split()
+    # return text.lower().translate(translator).split()
+    return [word for word in text.lower().translate(translator).split() if is_clean_token(word)]
+
+
+def is_clean_token(word):
+    digit_count = sum(c.isdigit() for c in word)
+    len_word = len(word)
+
+    if digit_count == len_word:
+        return valid_year(int(word))
+    else:
+        return digit_count == 0 or (digit_count < 5 and digit_count == 0.5*len_word)
+    # boo = digit_count < 5 and ((len_word- digit_count==0 and valid_year(int(word))) or len_word- digit_count >= 0.5*len_word)
+    # return boo
+
+def valid_year(num):
+    return num<2100 and num > 1800
+
 
 def computeTokenInfo(soup, stemmer: Stemmer, tokens: list[str]) -> dict[str, TokenInfo]:
     token_map = {}

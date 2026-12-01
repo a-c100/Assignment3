@@ -37,7 +37,7 @@ def process_page(content) -> tuple[str, dict]:
     # extracts text and tokenize and stem
     raw_text = soup.get_text(separator=" ", strip=True)
     tokens = tokenize(raw_text)
-    stemmed_tokens = [stemmer.stem(token) for token in tokens]
+    # stemmed_tokens = [stemmer.stem(token) for token in tokens]
 
     # compute field weights -> create a new function in tokenizer.py that takes in the soup and stemmer and returns a dict of field weights
     # return the field weights as a dict[str, int] -> key is the field name and value is the weight
