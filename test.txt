@@ -167,11 +167,11 @@ https://www.informatics.uci.edu/helping-people-improving-lives-through-informati
 old:
 * time: 0.094816
 * results: 7954 results found!
-https://honors.ics.uci.edu/other-research-and-honors-opportunities/ 1.3767091445203836
-https://www.ics.uci.edu/ugrad/honors/resources/other-research-and-honors-opportunities.php 1.2767769440906105
-https://www.ics.uci.edu/ugrad/resources/index.php 1.2586176393738315
-https://www.informatics.uci.edu/professor-ruberg-honored-for-excellence-in-fostering-undergraduate-research/#content 1.2529108262670483
-https://www.ics.uci.edu/community/news/view_news?id=1353 1.1482952891506706
+https://honors.ics.uci.edu/other-research-and-honors-opportunities/ 
+https://www.ics.uci.edu/ugrad/honors/resources/other-research-and-honors-opportunities.php
+https://www.ics.uci.edu/ugrad/resources/index.php 
+https://www.informatics.uci.edu/professor-ruberg-honored-for-excellence-in-fostering-undergraduate-research/#content 
+https://www.ics.uci.edu/community/news/view_news?id=1353 
 
 new:
 * time: 0.067634s
@@ -187,11 +187,11 @@ https://www.ics.uci.edu/community/news/view_news?id=1353
 old:
 * time: 0.091773s
 * results: 9099 results found!
-http://mondego.ics.uci.edu/datasets/maven-contents.txt 1.2816233818766807
-https://www.ics.uci.edu/~goodrich/teach/cs165/proj/ 1.2507152624464255
-https://www.ics.uci.edu/~dillenco/compsci261p/labs/ 1.154438208558507
-https://www.ics.uci.edu/~dillenco/compsci261p/hw/ 1.114668338555042
-https://www.ics.uci.edu/~goodrich/teach/ics23/ 1.1120173723201014
+http://mondego.ics.uci.edu/datasets/maven-contents.txt 
+https://www.ics.uci.edu/~goodrich/teach/cs165/proj/ 
+https://www.ics.uci.edu/~dillenco/compsci261p/labs/ 
+https://www.ics.uci.edu/~dillenco/compsci261p/hw/ 
+https://www.ics.uci.edu/~goodrich/teach/ics23/ 
 
 new:
 * time: 0.068794s
@@ -209,11 +209,11 @@ https://www.ics.uci.edu/~goodrich/teach/ics23/
 old:
 * time: 0.039344s
 * results: 215 results found!
-https://www.informatics.uci.edu/explore/faculty-profiles/cristina-lopes/#content 1.4974220555605329
-https://www.ics.uci.edu/~hsajnani/ 1.2115973689092052
-https://www.ics.uci.edu/community/news/notes/notes_2010.php 1.1074211802262925
-https://www.informatics.uci.edu/lopes-honored-with-2017-aito-test-of-time-award/#content 1.099138629931626
-https://www.informatics.uci.edu/lopes-analyzes-big-code-with-funding-from-darpa/#content 1.0895646053970396
+https://www.informatics.uci.edu/explore/faculty-profiles/cristina-lopes/#content 
+https://www.ics.uci.edu/~hsajnani/ 
+https://www.ics.uci.edu/community/news/notes/notes_2010.php
+https://www.informatics.uci.edu/lopes-honored-with-2017-aito-test-of-time-award/#content 
+https://www.informatics.uci.edu/lopes-analyzes-big-code-with-funding-from-darpa/#content 
 
 new:
 * time: .039826s
@@ -228,11 +228,11 @@ https://www.informatics.uci.edu/lopes-featured-speaker-at-2016-opensimulator-com
 old:
 * time: 0.042446s
 * results: 1617 results found!
-https://www.ics.uci.edu/~gmark/Home_page/Publications.html 0.7188764882233168
-https://cml.ics.uci.edu/2009/06/2009_smythaward/ 0.5337638481516267
-https://www.ics.uci.edu/~eppstein/pubs/all.html 0.5219398180093529
-https://www.ics.uci.edu/~eppstein/pubs/pubs.ff 0.521532771672389
-https://www.ics.uci.edu/~mjcarey/MJCarey_Publications.html 0.5145910080123727
+https://www.ics.uci.edu/~gmark/Home_page/Publications.html 
+https://cml.ics.uci.edu/2009/06/2009_smythaward/ 
+https://www.ics.uci.edu/~eppstein/pubs/all.html 
+https://www.ics.uci.edu/~eppstein/pubs/pubs.ff 
+https://www.ics.uci.edu/~mjcarey/MJCarey_Publications.html 
 
 new:
 * time: 0.017596s
@@ -248,11 +248,11 @@ https://www.ics.uci.edu/~mjcarey/MJCarey_Publications.html
 old:
 * time: 0.020979s
 * results: 1014 results found!
-https://www.ics.uci.edu/~dechter/courses/ics-171/fall-06/ 1.5294735132074584
-https://www.ics.uci.edu/~dechter/courses/ics-171/fall-04/ 1.5293677165466606
-https://ngs.ics.uci.edu/tag/artificial-intelligence/ 1.4354288830811182
-https://www.ics.uci.edu/~rickl/courses/cs-171/2016-wq-cs171/CS-171-WQ-2016.htm 1.428041545960726
-https://www.ics.uci.edu/~rickl/courses/cs-171/2015-fq-cs171/CS-171-FQ-2015.htm 1.42738332214345
+https://www.ics.uci.edu/~dechter/courses/ics-171/fall-06/ 
+https://www.ics.uci.edu/~dechter/courses/ics-171/fall-04/ 
+https://ngs.ics.uci.edu/tag/artificial-intelligence/ 
+https://www.ics.uci.edu/~rickl/courses/cs-171/2016-wq-cs171/CS-171-WQ-2016.htm 
+https://www.ics.uci.edu/~rickl/courses/cs-171/2015-fq-cs171/CS-171-FQ-2015.htm 
 
 new:
 * time: 0.034892s
@@ -269,11 +269,11 @@ https://www.ics.uci.edu/~rickl/courses/cs-171/2015-wq-cs171/CS-171-WQ-2015.htm
 old:
 * time: 0.058633
 * results: 10312 results found!
-https://www.ics.uci.edu/~ziv/ooad/intro_to_se/tsld023.htm 1.628251987511881
-https://www.ics.uci.edu/~ziv/ooad/intro_to_se/sld007.htm 1.5419126517369526
-https://www.ics.uci.edu/~ziv/ooad/intro_to_se/sld027.htm 1.5329914857386033
-https://www.ics.uci.edu/~ziv/ooad/intro_to_se/sld008.htm 1.502737468138379
-https://www.ics.uci.edu/~ziv/ooad/intro_to_se/sld023.htm 1.4909611157196228
+https://www.ics.uci.edu/~ziv/ooad/intro_to_se/tsld023.htm 
+https://www.ics.uci.edu/~ziv/ooad/intro_to_se/sld007.htm 
+https://www.ics.uci.edu/~ziv/ooad/intro_to_se/sld027.htm 
+https://www.ics.uci.edu/~ziv/ooad/intro_to_se/sld008.htm 
+https://www.ics.uci.edu/~ziv/ooad/intro_to_se/sld023.htm 
 
 new:
 * time: 0.090180s
@@ -289,11 +289,11 @@ https://www.ics.uci.edu/~ziv/ooad/intro_to_se/tsld001.htm
 old:
 * time: 0.055971
 * results: 3334 results found!
-https://www.ics.uci.edu/~eppstein/research.html 1.5171645732188461
-https://www.ics.uci.edu/~eppstein/pubs/c-sub.html 1.5146532172937162
-https://www.ics.uci.edu/~eppstein/recmath.html 1.484117692498096
-https://www.ics.uci.edu/~eppstein/teach.html 1.469171222555494
-https://www.ics.uci.edu/~eppstein/software.html 1.4578831989469092
+https://www.ics.uci.edu/~eppstein/research.html 
+https://www.ics.uci.edu/~eppstein/pubs/c-sub.html 
+https://www.ics.uci.edu/~eppstein/recmath.html 
+https://www.ics.uci.edu/~eppstein/teach.html 
+https://www.ics.uci.edu/~eppstein/software.html 
 
 new:
 * time: 0.035011s
@@ -309,11 +309,11 @@ https://www.ics.uci.edu/~eppstein/software.html
 old:
 * time: 0.048065
 * results: 1458 results found!
-https://www.ics.uci.edu/community/news/notes/notes_2007.php 1.42918979585521
-https://www.ics.uci.edu/community/news/notes/notes_2009.php 1.383992569150259
-https://www.ics.uci.edu/community/news/view_news.php?id=1064 1.2991763054753855
-https://www.ics.uci.edu/community/news/notes/index 1.272199493360013
-https://www.cs.uci.edu/update-franz-dourish-formally-recognized-as-acm-fellows/ 1.252729335125529
+https://www.ics.uci.edu/community/news/notes/notes_2007.php 
+https://www.ics.uci.edu/community/news/notes/notes_2009.php
+https://www.ics.uci.edu/community/news/view_news.php?id=1064 
+https://www.ics.uci.edu/community/news/notes/index 
+https://www.cs.uci.edu/update-franz-dourish-formally-recognized-as-acm-fellows/ 
 
 new:
 * time: 0.029846s
@@ -329,11 +329,11 @@ https://www.cs.uci.edu/update-franz-dourish-formally-recognized-as-acm-fellows/
 old:
 * time: 0.065249
 * results: 10530 results found!
-https://isg.ics.uci.edu/courses/ 1.1952297803854235
-https://www.ics.uci.edu/~mjcarey/MJCarey_Publications.html 1.109186422351735
-https://www.ics.uci.edu/~wscacchi/Papers/Internet-Procurement/Internet_Procurement.html 0.9294382863408407
-https://www.ics.uci.edu/~mjcarey/MJCarey_PhD_Students_Supervised.html 0.9036418437465932
-http://www-db.ics.uci.edu/pages/research/das/index.shtml 0.8896259686067003
+https://isg.ics.uci.edu/courses/ 
+https://www.ics.uci.edu/~mjcarey/MJCarey_Publications.html 
+https://www.ics.uci.edu/~wscacchi/Papers/Internet-Procurement/Internet_Procurement.html 
+https://www.ics.uci.edu/~mjcarey/MJCarey_PhD_Students_Supervised.html 
+http://www-db.ics.uci.edu/pages/research/das/index.shtml 
 
 new:
 * time: 0.091316s
@@ -349,11 +349,11 @@ http://www-db.ics.uci.edu/pages/research/das/index.shtml
 old:
 * time: 0.091020s
 * results: 12319 results found!
-https://www.ics.uci.edu/~ics1c/hw4/33.html 1.4547896689454496
-https://www.ics.uci.edu/~kobsa/courses/ICS104/_notes/title.htm 1.1922301253835978
-https://www.ics.uci.edu/~kobsa/courses/ICS104/course-notes/whatishci.htm 1.1292543770289243
-https://www.ics.uci.edu/~kobsa/courses/ICS104/_notes/index-left.htm 1.0731494770688952
-https://mhcid.ics.uci.edu/#content 0.9199604107616922
+https://www.ics.uci.edu/~ics1c/hw4/33.html 
+https://www.ics.uci.edu/~kobsa/courses/ICS104/_notes/title.htm 
+https://www.ics.uci.edu/~kobsa/courses/ICS104/course-notes/whatishci.htm 
+https://www.ics.uci.edu/~kobsa/courses/ICS104/_notes/index-left.htm 
+https://mhcid.ics.uci.edu/#content 
 
 new:
 * time: 0.077176s
@@ -369,11 +369,11 @@ https://mhcid.ics.uci.edu/#content
 old:
 * time: 0.047636
 * results: 3718 results found!
-https://www.informatics.uci.edu/admissions/graduate-application-process/#content 1.3388695238894726
-https://www.ics.uci.edu/grad/admissions/Prospective_ApplicationProcess.php 1.3098803201146854
-https://www.informatics.uci.edu/very-top-footer-menu-items/site-map/ 1.2791104242850702
-https://www.cs.uci.edu/current-graduate-students/ 1.2573488588099535
-https://www.cs.uci.edu/news/page/11/ 1.2002527664738094
+https://www.informatics.uci.edu/admissions/graduate-application-process/#content 
+https://www.ics.uci.edu/grad/admissions/Prospective_ApplicationProcess.php 
+https://www.informatics.uci.edu/very-top-footer-menu-items/site-map/ 
+https://www.cs.uci.edu/current-graduate-students/ 
+https://www.cs.uci.edu/news/page/11/ 
 
 new:
 * time: 0.051281s
@@ -389,11 +389,11 @@ https://www.cs.uci.edu/ucis-graduate-programs-shine-in-u-s-news-world-report-ran
 old:
 * time: 0.089005
 * results: 12389 results found!
-https://www.ics.uci.edu/~welling/publications/publications.html 0.7111608450106803
-https://cml.ics.uci.edu/2019/09/research-funding-from-qualcomm-ai-ml-research-labs/ 0.5973548537370236
-https://www.ics.uci.edu/community/news/ 0.5787898057421331
-https://www.ics.uci.edu/~ics1c/hw4/33.html 0.5704875574363574
-https://cml.ics.uci.edu/category/news/?page=events&subPage=dss_schedule 0.530528146435147
+https://www.ics.uci.edu/~welling/publications/publications.html 
+https://cml.ics.uci.edu/2019/09/research-funding-from-qualcomm-ai-ml-research-labs/ 
+https://www.ics.uci.edu/community/news/ 
+https://www.ics.uci.edu/~ics1c/hw4/33.html 
+https://cml.ics.uci.edu/category/news/?page=events&subPage=dss_schedule 
 
 new:
 * time: 0.256416s
