@@ -214,12 +214,12 @@ class InvertedIndex():
                 with open(f'{save_dir}/index_{b}.json', 'w') as f:
                     json.dump(merged, f)
 
-            for token in sorted(merged):                                          # CHANGED (was: write index_{b}.json)
+            for token in sorted(merged):
                 self._termOffsets[token] = out.tell()
                 line = token + '\t' + json.dumps(merged[token], separators=(',', ':')) + '\n'
                 out.write(line.encode('utf-8'))
 
-        out.close()                                                   # NEW
+        out.close()
         self._docNorms = {doc_id: sqrt(v) for doc_id, v in norm_sq.items()}
         if DELETE_PARTIAL_DIRECTORY: shutil.rmtree(partial_dir)
 
@@ -270,13 +270,7 @@ class InvertedIndex():
         if save_dir_path is None: save_dir_path = InvertedIndex.JSON_INDEX_NAME
 
         # merge partial docs
-        self._merge_partials(PARTIAL_DIR, save_dir_path)
-        # self._merge_partials_OLD(PARTIAL_DIR, save_dir_path)
-        #@TODO: Based on get_query_results implementation, see if this sorting is neccessary 
-        # sort index for quick search lookup
-        # for token in self._invertedIndex:
-        # self._invertedIndex[token] = sorted(self._invertedIndex[token], key = lambda posting: posting.tokenCount, reverse=True)
-            
+        self._merge_partials(PARTIAL_DIR, save_dir_path) 
 
         # save directory to json
         self.download_index_to_directory(save_dir_path)
@@ -294,8 +288,6 @@ class InvertedIndex():
         Returns:
             None
         """
-        # with open(f'{dir_path}/{InvertedIndex.JSON_INDEX_NAME}', "w") as json_file:
-        #     json.dump(self._invertedIndex, json_file, indent=4)
         with open(f'{dir_path}/{InvertedIndex.JSON_DOC_MAP_NAME}', "w") as json_file:
             json.dump(self._docIDtoURL, json_file, indent=4)
         with open(f'{dir_path}/docNorms.json', "w") as json_file:
@@ -373,9 +365,6 @@ class InvertedIndex():
             _, data = self.f.readline().decode("utf-8").split("\t", 1)
             self._invertedIndex[term] = json.loads(data)
 
-
-    #@TODO Implementation should also be changed to pointer-based merge before final 
-    # submission for improved memory usage; add docstring when done
     def get_query_results(self, search_terms: list[str]) -> list[tuple[int, float]]:
         if not search_terms:
             return []
